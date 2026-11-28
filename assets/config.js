@@ -9,13 +9,13 @@ window.YV_CONFIG = {
   whatsapp: "918401933155",
 
   // Telegram channel ya profile ka poora link. Example: "https://t.me/yvorbit"
-  telegram: "https://t.me/krunalchav777",
+  telegram: "https://t.me/yvorbit",
 
   // Instagram profile ka poora link
-  instagram: "https://www.instagram.com/krunalchav777/",
+  instagram: "https://www.instagram.com/yvorbit/",
 
   // Threads profile ka poora link
-  threads: "https://www.threads.net/@krunalchav777",
+  threads: "https://www.threads.net/@yvorbit",
 
   // YouTube channel ka poora link
   youtube: "",
@@ -24,10 +24,10 @@ window.YV_CONFIG = {
   x: "https://x.com/krunalchav777",
 
   // LinkedIn profile ya page ka poora link
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/company/yvorbit/",
 
   // Facebook page ka poora link
-  facebook: "",
+  facebook: "https://www.facebook.com/yvorbit",
 
   // TradingView profile ka poora link (link sahi hai, ek baar khol ke check kar lena)
   tradingview: "https://www.tradingview.com/u/chavdakrunal/",
@@ -39,7 +39,7 @@ window.YV_CONFIG = {
   myfxbook: "",
 
   // Contact email. Example: "hello@yvorbit.com"
-  email: "",
+  email: "hello@yvorbit.com",
 
   // Free EA (Consecutive Candle Reversal) — already set
   mql5Product: "https://www.mql5.com/en/market/product/200698",

@@ -3,416 +3,513 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#040A1C">
-<meta name="color-scheme" content="dark">
-<script>document.documentElement.className+=" js"</script>
 <title>YV Orbit | MT5 Expert Advisors &amp; Trading Research</title>
-<meta name="description" content="Explore MT5 Expert Advisors, transparent backtest reports and trading research tools from YV Orbit. Review test conditions and results before testing any EA.">
-<meta name="robots" content="index,follow">
+<meta name="description" content="YV Orbit builds MetaTrader 5 Expert Advisors and the tools to test them. Every test goes on the record, including losses. Tested. Not promised.">
 <meta name="author" content="Krunal Chavda, YV Orbit">
+<meta name="theme-color" content="#0E2E21">
 <link rel="canonical" href="https://www.yvorbit.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.yvorbit.com/">
-<meta property="og:title" content="YV Orbit | Research the market. Engineer the rules.">
-<meta property="og:description" content="MT5 Expert Advisors, trading tools and an open test record, including the losses.">
+<meta property="og:title" content="YV Orbit · Tested. Not promised.">
+<meta property="og:description" content="MT5 Expert Advisors, an open test record and the tools that test them.">
 <meta property="og:image" content="https://www.yvorbit.com/assets/brand/og-image-2026.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="YV Orbit logo with the line Research the market. Engineer the rules.">
-<meta property="og:site_name" content="YV Orbit">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.yvorbit.com/#org","name":"YV Orbit","alternateName":["YVOrbit","YV Quant Labs","yvorbit.com"],"url":"https://www.yvorbit.com/","logo":"https://www.yvorbit.com/assets/brand/favicon-512.png","slogan":"Tested. Not promised.","description":"YV Orbit is an independent algorithmic trading research project from Ahmedabad, India, founded by Krunal Chavda. It builds and tests MetaTrader 5 Expert Advisors, publishes every test result including losses, and runs an in-house Tools Factory of MT5 testing tools.","founder":{"@id":"https://www.yvorbit.com/#founder"},"address":{"@type":"PostalAddress","addressLocality":"Ahmedabad","addressRegion":"Gujarat","addressCountry":"IN"},"sameAs":["https://www.tradingview.com/u/chavdakrunal/","https://x.com/krunalchav777","https://www.instagram.com/krunalchav777/","https://www.threads.net/@krunalchav777","https://github.com/tradertools0/yvorbit","https://www.mql5.com/en/market/product/200698"]},{"@type":"Person","@id":"https://www.yvorbit.com/#founder","name":"Krunal Chavda","jobTitle":"Founder, MT5 Expert Advisor developer and trading researcher","worksFor":{"@id":"https://www.yvorbit.com/#org"},"address":{"@type":"PostalAddress","addressLocality":"Ahmedabad","addressRegion":"Gujarat","addressCountry":"IN"},"knowsAbout":["MetaTrader 5","MQL5","Expert Advisors","Algorithmic trading","Backtesting","Pine Script","Indian capital markets"],"url":"https://www.yvorbit.com/about.html","sameAs":["https://www.tradingview.com/u/chavdakrunal/","https://x.com/krunalchav777","https://www.instagram.com/krunalchav777/","https://www.threads.net/@krunalchav777","https://github.com/tradertools0/yvorbit"]},{"@type":"WebSite","@id":"https://www.yvorbit.com/#site","name":"YV Orbit","url":"https://www.yvorbit.com/","publisher":{"@id":"https://www.yvorbit.com/#org"}}]}</script>
 <link rel="icon" href="assets/brand/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
+<meta property="og:site_name" content="YV Orbit">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Orbitron:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#0E2E21; --bg2:#0B261B; --surf:#15392A; --surf2:#1A4232; --line:#2A5241;
+  --text:#F4F1EA; --muted:#B8C9BE; --accent:#8FBC99; --on-accent:#0E2E21;
+  --pos:#8FBC99; --neg:#EE9A8E; --warn:#E9C98B;
+  --head:72px; --foot:68px;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:Sora,Inter,system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+a:hover{color:var(--text)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--on-accent);padding:8px 14px;border-radius:8px;z-index:50}
+.skip:focus{left:12px}
+
+/* header */
+.top{position:fixed;inset:0 0 auto 0;height:var(--head);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(16px,4vw,56px);background:rgba(14,46,33,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:20}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+.brand span{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:6px}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--text)}
+.nav a[aria-current="true"]{color:var(--text);border-bottom-color:var(--accent)}
+.top .pill{font-family:var(--mono);font-size:12px;letter-spacing:1px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);white-space:nowrap}
+
+/* deck */
+.deck{position:relative}
+.slide{padding:calc(var(--head) + 40px) clamp(20px,6vw,88px) 48px;min-height:100vh;display:flex;align-items:center}
+.slide > .wrap{width:100%;max-width:1220px;margin:0 auto}
+html.js .deck{position:fixed;inset:var(--head) 0 var(--foot) 0;overflow:hidden}
+html.js .slide{position:absolute;inset:0;min-height:0;padding:clamp(20px,4vh,40px) clamp(20px,5vw,72px);overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
+html.js .slide.is-active{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease,visibility 0s}
+html.js .slide.is-left{transform:translateX(-40px)}
+html.js .slide > .wrap{margin:auto}
+@media (prefers-reduced-motion:reduce){html.js .slide,html.js .slide.is-active{transition:none;transform:none}}
+
+/* footer controls */
+.ctrl{display:none}
+html.js .ctrl{position:fixed;inset:auto 0 0 0;height:var(--foot);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,56px);border-top:1px solid var(--line);background:var(--bg);z-index:20}
+.round{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);display:grid;place-items:center;cursor:pointer}
+.round.fill{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.round:hover{border-color:var(--accent)}
+.dots{display:flex;align-items:center;gap:8px}
+.dots button{width:10px;height:10px;padding:0;border:0;border-radius:999px;background:var(--line);cursor:pointer;transition:width .25s,background .25s}
+.dots button[aria-current="true"]{width:28px;background:var(--accent)}
+.mid{display:flex;align-items:center}
+.count{margin-left:14px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+
+/* type */
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin:0 0 12px}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(40px,6vw,66px);line-height:1.06}
+h2{font-size:clamp(28px,3.6vw,44px);line-height:1.1}
+h3{font-size:19px;line-height:1.3}
+.lead{font-size:clamp(15px,1.5vw,17px);color:var(--muted);max-width:760px;margin:14px 0 0}
+.small{font-size:13px;color:var(--muted)}
+.mono{font-family:var(--mono)}
+.pos{color:var(--pos)} .neg{color:var(--neg)} .warn{color:var(--warn)}
+em.hl{font-style:normal;color:var(--accent)}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);color:var(--text);background:transparent;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--text)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{background:#A6CDAE;color:var(--on-accent)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
+.stats{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,44px);margin-top:36px}
+.stat b{display:block;font-family:var(--mono);font-weight:400;font-size:clamp(28px,3vw,36px);line-height:1.1}
+.stat span{font-size:13px;color:var(--muted)}
+.orbit{width:100%;max-width:400px;margin:0 auto;display:block}
+.orbit .ring{transform-origin:200px 200px;animation:spin 60s linear infinite}
+.orbit .ring.r2{animation-duration:90s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.orbit .ring{animation:none}}
+
+/* cards + grids */
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card .big{font-family:var(--mono);font-size:clamp(30px,3.4vw,42px);line-height:1.1}
+.card p{margin:8px 0 0;color:var(--muted);font-size:14px}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:1px;padding:3px 8px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+.tag.keep{color:var(--pos);border-color:var(--pos)}
+.tag.review{color:var(--warn);border-color:var(--warn)}
+.tag.reject{color:var(--neg);border-color:var(--neg)}
+.tag.err{color:var(--muted)}
+.sec{margin-top:20px}
+
+/* tables */
+.tbl{background:var(--surf);border:1px solid var(--line);border-radius:14px;overflow-x:auto;margin-top:18px}
+table{width:100%;border-collapse:collapse;min-width:720px;font-size:13.5px}
+th{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.num{font-family:var(--mono);white-space:nowrap}
+td .sub{font-size:12px;color:var(--muted);margin-left:6px}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.step{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:13px 16px}
+.step .n{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:1px}
+.step h3{font-size:16px;margin-top:4px}
+.step p{margin:4px 0 0;font-size:13px;color:var(--muted);line-height:1.45}
+.step.tower{grid-column:span 2;background:var(--surf2);border-color:var(--accent)}
+
+/* gates */
+.gates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.gate{border-top:2px solid var(--accent);padding-top:16px}
+.gate .n{font-family:var(--mono);font-size:24px;color:var(--accent)}
+.gate p{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+.ledger{max-height:30vh;overflow:auto}
+.ledger thead th{position:sticky;top:0;background:var(--surf)}
+.note{margin-top:20px;padding:14px 16px;border:1px dashed var(--line);border-radius:12px;font-size:14px;color:var(--muted)}
+.risk{font-size:12px;color:var(--muted);line-height:1.6}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:14px}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr}
+  .orbit{max-width:280px}
+  .g4,.pipe,.gates{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .top .pill{display:none}
+}
+@media (max-width:640px){
+  :root{--head:64px;--foot:60px}
+  .brand span{display:none}
+  .g3,.g2,.g4,.pipe,.gates{grid-template-columns:1fr}
+  .step.tower{grid-column:auto}
+  .dots{display:none}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<a class="skip" href="#top">Skip to content</a>
+<a class="skip" href="#home">Skip to content</a>
 
-<header class="site-header">
-  <div class="wrap nav">
-    <a class="logo" href="#top" aria-label="YV Orbit home"><svg class="logo-sym" viewBox="28 20 144 160" aria-hidden="true"><path d="M32 24H69.3L100 75.2L130.7 24H168L100 137.3Z"/><path d="M84 126.7L100 153.3L116 126.7V176H84Z"/></svg><span class="logo-word">ORBIT</span></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Menu</button>
-    <nav class="navlinks" id="main-nav" aria-label="Main">
-      <a href="#results">Results</a>
-      <a href="#ea">EAs</a>
-      <a href="#library">Library</a>
-      <a href="tools.html">Tools</a>
-      <a class="is-factory" href="factory.html">Tools Factory</a>
-      <a href="#method">Method</a>
-      <a href="about.html">About</a>
-      <a class="nav-cta" href="#connect">Connect</a>
-    </nav>
-  </div>
+<header class="top">
+  <a class="brand" href="#home" aria-label="YV Orbit home">
+    <svg width="26" height="29" viewBox="32 24 136 152" aria-hidden="true"><path d="M32 24H69.3L100 75.2L130.7 24H168L100 137.3Z" fill="#F4F1EA"/><path d="M84 126.7L100 153.3L116 126.7V176H84Z" fill="#F4F1EA"/></svg>
+    <span>ORBIT</span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#home">Home</a>
+    <a href="#results">Results</a>
+    <a href="#tower">Tower runs</a>
+    <a href="#library">EA Library</a>
+    <a href="#ea">MQL5</a>
+    <a href="#tools">Tools</a>
+    <a href="#method">Method</a>
+    <a href="#connect">Connect</a>
+  </nav>
+  <span class="pill">TESTED. NOT PROMISED.</span>
 </header>
 
-<div class="tape" data-tape aria-hidden="true"></div>
+<main class="deck" id="deck">
 
-<main id="top" tabindex="-1">
-
-  <!-- HERO -->
-  <section class="hero">
-    <canvas class="hero-canvas" aria-hidden="true"></canvas>
-    <div class="wrap hero-grid">
-      <div>
-        <p class="kicker">MT5 Expert Advisors · Trading tools · Open test record</p>
-        <h1>Research the market.<span class="line2"><em>Engineer</em> the rules.</span></h1>
-        <p class="lede">YV Orbit builds MetaTrader 5 Expert Advisors and the tools to test them properly. Every test we run goes on the record below, including the ones that lost money.</p>
-        <div class="actions">
-          <a class="btn solid" href="#results">See the test record <span class="arr" aria-hidden="true">&rarr;</span></a>
-          <a class="btn" href="#ea">Our EAs on MQL5</a>
-        </div>
-        <div class="hero-stats">
-          <div><strong data-n-tests>23</strong>Tests on the record</div>
-          <div><strong>2</strong>EAs on the MQL5 Market</div>
-          <div><strong>11</strong>In-house tools: 8 in private use, 3 in development</div>
-        </div>
+<!-- 01 HOME -->
+<section class="slide" id="home" aria-label="Home">
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">MT5 Expert Advisors · Trading tools · Open test record</p>
+      <h1>Research the market. <em class="hl">Engineer</em> the rules.</h1>
+      <p class="lead">YV Orbit builds MetaTrader 5 Expert Advisors and the tools to test them. Every test goes on the record, including losses.</p>
+      <div class="btns">
+        <a class="btn primary" href="#results">See the test record →</a>
+        <a class="btn" href="#tower">Latest Tower runs</a>
       </div>
-      <div class="hero-mark" aria-hidden="true">
-        <img class="mark-holo" src="assets/brand/yv-holo-symbol.svg" alt="">
-        <div class="hud tl">Every test in orbit<br><b>Distance = profit factor</b></div>
-        <div class="hud br">Dashed ring = PF 1.00<br><b>inside lost · outside made</b></div>
+      <div class="stats">
+        <div class="stat"><b data-n-tests>29</b><span>tests on the record</span></div>
+        <div class="stat"><b data-n-tower>7</b><span>Tower Autopilot runs</span></div>
+        <div class="stat"><b>8</b><span>locked EA versions</span></div>
+        <div class="stat"><b>11</b><span>in-house tools</span></div>
       </div>
     </div>
-  </section>
+    <svg class="orbit" viewBox="0 0 400 420" role="img" aria-label="Every test in orbit: distance from the centre is profit factor. Inside the dashed ring lost money, outside made money.">
+      <g class="ring"><circle cx="200" cy="200" r="180" fill="none" stroke="#2A5241"/><circle cx="380" cy="200" r="6" fill="#8FBC99"/><circle cx="68" cy="320" r="5" fill="#8FBC99"/><circle cx="260" cy="30" r="5" fill="#8FBC99"/></g>
+      <circle cx="200" cy="200" r="128" fill="none" stroke="#8FBC99" stroke-width="1.5" stroke-dasharray="6 7"/>
+      <g class="ring r2"><circle cx="200" cy="200" r="76" fill="none" stroke="#2A5241"/><circle cx="276" cy="200" r="5" fill="#EE9A8E"/><circle cx="146" cy="146" r="5" fill="#EE9A8E"/><circle cx="170" cy="268" r="4" fill="#EE9A8E"/></g>
+      <g transform="translate(176 174) scale(0.36)"><path d="M32 24H69.3L100 75.2L130.7 24H168L100 137.3Z" fill="#F4F1EA"/><path d="M84 126.7L100 153.3L116 126.7V176H84Z" fill="#F4F1EA"/></g>
+      <text x="200" y="412" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#B8C9BE">dashed ring = PF 1.00 · inside lost · outside made</text>
+    </svg>
+  </div>
+</section>
 
-  <!-- RECORD STRIP (signature) -->
-  <section class="record" aria-labelledby="record-title">
-    <div class="wrap">
-      <div class="record-top">
-        <h2 id="record-title"><span data-n-loss>12</span> of <span data-n-tests>23</span> published tests lost money. They are all here.</h2>
-        <p>Each dot is one test, placed by its profit factor. Hollow dots are forward tests. Select a dot to open its report.</p>
-      </div>
-      <div class="strip" data-strip><div class="tip" role="status"></div></div>
-      <div class="legend">
-        <span><i style="background:var(--pos)"></i>Profit factor above 1.00</span>
-        <span><i style="background:var(--neg)"></i>Profit factor below 1.00</span>
-        <span><i style="border:2.5px solid var(--d-muted);width:12px;height:12px"></i>Forward test</span>
-      </div>
+<!-- 02 RESULTS -->
+<section class="slide" id="results" aria-label="Results">
+  <div class="wrap">
+    <p class="eyebrow">01 / Results</p>
+    <h2><span data-n-loss>13</span> of <span data-n-tests>29</span> published tests lost money. They are all here.</h2>
+    <div class="grid g3 sec">
+      <div class="card"><div class="big" data-n-tests>29</div><p>tests on the record, plus <span data-n-updates>1</span> update</p></div>
+      <div class="card"><div class="big pos" data-n-win>16</div><p>above breakeven</p></div>
+      <div class="card"><div class="big neg" data-n-loss>13</div><p>below breakeven</p></div>
     </div>
-  </section>
-
-  <!-- RESULTS LEDGER -->
-  <section class="block" id="results">
-    <div class="wrap">
-      <div class="block-head">
-        <div><span class="eyebrow">01 / Results</span>
-        <h2 class="display">The test <em>record</em></h2></div>
-        <p class="lede"><span data-n-entries>24</span> entries: <span data-n-tests>23</span> tests with results and <span data-n-updates>1</span> development update. Every number is copied from a published report image or a YV Orbit trade report. Select any row to see the image, the test conditions it shows, and what it leaves out.</p>
-      </div>
-
-      <div class="filters" role="group" aria-label="Filter tests">
-        <button class="filter" type="button" data-filter="all" aria-pressed="true">All entries<span class="count"></span></button>
-        <button class="filter" type="button" data-filter="win" aria-pressed="false">Above breakeven<span class="count"></span></button>
-        <button class="filter" type="button" data-filter="loss" aria-pressed="false">Below breakeven<span class="count"></span></button>
-        <button class="filter" type="button" data-filter="forward" aria-pressed="false">Forward tests and updates<span class="count"></span></button>
-      </div>
-
-      <table class="ledger">
-        <thead>
-          <tr>
-            <th scope="col">Test</th>
-            <th scope="col">Type</th>
-            <th scope="col" class="num hide-s">Trades</th>
-            <th scope="col" class="num hide-m">Win rate</th>
-            <th scope="col" class="num">Net</th>
-            <th scope="col" class="num hide-s">PF</th>
-            <th scope="col"><span class="sr-only">Profit factor bar, line marks 1.00</span></th>
-          </tr>
-        </thead>
-        <tbody data-ledger></tbody>
+    <div class="tbl ledger">
+      <table>
+        <thead><tr><th>#</th><th>Test</th><th>Type</th><th>Symbol · TF</th><th>Trades</th><th>Net</th><th>PF</th></tr></thead>
+        <tbody id="ledger"><tr><td colspan="7" class="small">Loading the record… The full record with every report image is in the <a href="evidence.html">report library</a>.</td></tr></tbody>
       </table>
-      <p class="ledger-empty" data-ledger-empty hidden>No entries match this filter.</p>
+    </div>
+    <p class="note"><b class="mono">Latest lesson · Combination Backtester, 17 Nov 2026:</b> 97 of 104 input sets for XAUUSD ATR RSI (M30) made money on the selection months (best PF 1.56). On the unseen months, 31 Jul – 16 Nov 2026, the six re-tested sets gave PF 1.00 – 1.14 with drawdowns of 34 – 70%. Nothing is called final on in-sample numbers.</p>
+    <div class="links">
+      <a href="evidence.html">Browse all <span data-n-images>35</span> report images →</a>
+      <a href="risk.html">Read the full risk disclosure</a>
+    </div>
+    <p class="small" style="margin-top:10px">Tower runs show the best timeframe on 12 months of real ticks; their verdict is in the Tower slide. Nothing has been independently audited.</p>
+  </div>
+</section>
 
-      <p class="fine ledger-note">PF is profit factor: gross profit divided by gross loss. Above 1.00 means the test made money. <a href="evidence.html">Browse all <span data-n-images>18</span> report images</a>.</p>
+<!-- 03 TOWER -->
+<section class="slide" id="tower" aria-label="Tower Autopilot runs">
+  <div class="wrap">
+    <p class="eyebrow">02 / Tower Autopilot runs · Nov 2026</p>
+    <h2>One EA in. Every test. One verdict out.</h2>
+    <p class="lead">7 full runs on 6 XAUUSD EAs (EA 009 ran twice): 12 months of real ticks on M1 – H1, then 3 years of combinations, Monte Carlo, walk-forward and sensitivity. No EA reached KEEP. Click an EA for its report.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Date</th><th>EA</th><th>Best TF · 12 months real ticks</th><th>Verdict</th><th>Score</th><th>Main reason</th></tr></thead>
+        <tbody>
+          <tr><td class="num">27 Nov</td><td><a href="evidence.html#record-35">XAUUSD ATR EMA Session Trend V01</a></td><td class="num">M15 · PF 1.13 · DD 5.3%</td><td><span class="tag reject">REJECT</span></td><td class="num">49</td><td>Gates 1 – 3 passed, PF below the KEEP line; 71% of the profit came in one quarter</td></tr>
+          <tr><td class="num">21 Nov</td><td><a href="evidence.html#record-33">Gold Grid Pro V01</a></td><td class="num">M5 · PF 0.92 · DD 25.3%</td><td><span class="tag reject">REJECT</span></td><td class="num">37</td><td>100% BUY trades; failed gates 1, 2 and 3</td></tr>
+          <tr><td class="num">21 Nov</td><td><a href="evidence.html#record-34">M1 Straddle Trend V02</a></td><td class="num">no result</td><td><span class="tag err">ERROR</span></td><td class="num">0</td><td>Tester timed out on every timeframe</td></tr>
+          <tr><td class="num">19 Nov</td><td><a href="evidence.html#record-32">M5 H1 QQE Trend Session V01</a></td><td class="num">M30 · PF 1.25 · DD 4.6%</td><td><span class="tag review">REVIEW</span></td><td class="num">74</td><td>Every gate passed; PF below the KEEP line of 1.30</td></tr>
+          <tr><td class="num">18 Nov</td><td><a href="evidence.html#record-31">EA 009 PDH/PDL Breakout</a></td><td class="num">M1 · PF 1.04 · DD 13.2%</td><td><span class="tag reject">REJECT</span></td><td class="num">75</td><td>Gate 1 missed; walk-forward profitable in 2 of 5 windows</td></tr>
+          <tr><td class="num">17 Nov</td><td><a href="evidence.html#record-29">XAUUSD ATR RSI V01 (repaired)</a></td><td class="num">M30 · PF 1.02 · DD 59.9%</td><td><span class="tag reject">REJECT</span></td><td class="num">27</td><td>No timeframe passed Gate 1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">EA 009 earlier passed the Robustness Lab with KEEP. The stricter Tower full run on 12 months of real ticks says REJECT. Both results stay on the record.</p>
+  </div>
+</section>
 
-      <div class="read-guide" id="how-to-read">
-        <div>
-          <h3>Where the numbers come from</h3>
-          <p>Each entry is copied from one published report image. <span data-n-tester>6</span> of the images include the MT5 Strategy Tester results screen itself. The rest are summary graphics made from tester results, account trade logs or a written YV Orbit trade report. The raw tester exports and account statements are not published yet. Images 01 to 15 were redrawn in the YV Orbit style on 30 October 2026, with every number copied unchanged; the originals stay published next to them.</p>
-          <p>Nothing on this site has been independently audited.</p>
-        </div>
-        <div>
-          <h3>What is checked, and what is missing</h3>
-          <p>Where a report shows gross profit and gross loss, the site recalculates net result and profit factor. <span data-n-flag>6</span> entries carry a data note: the image does not add up, contradicts itself, or leaves a detail unconfirmed.</p>
-          <p>When a report does not show a value, such as spread, commission or test dates, the record says so instead of filling in a default.</p>
-        </div>
-        <div>
-          <h3>What a backtest cannot tell you</h3>
-          <p>A backtest shows how fixed rules behaved on past prices under one broker's data and settings. Live trading adds slippage, changing spreads, requotes and outages. Past results do not predict future ones. A one-day or one-week forward test is too short to judge an EA.</p>
-          <p><a href="risk.html">Read the full risk disclosure</a>.</p>
-        </div>
+<!-- 04 LIBRARY -->
+<section class="slide" id="library" aria-label="EA Library">
+  <div class="wrap">
+    <p class="eyebrow">03 / EA Library</p>
+    <h2>Final versions. <em class="hl">Tested</em> only.</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>EA</th><th>Symbol · TF · broker</th><th>Net</th><th>PF</th><th>Trades</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>EA-001 Structure Engine Gold<span class="sub">v4.3 · Jan 2025 – Oct 2026</span></td><td>XAUUSD M30 · XM Global</td><td class="num pos">+$875.42</td><td class="num">1.15</td><td class="num">521</td><td>Forward test on demo</td></tr>
+          <tr><td>EA-002 Trend Engine Gold<span class="sub">v2.1 · 2025 + 2026</span></td><td>XAUUSD M15 · E-Global</td><td class="num pos">+$1,624.96</td><td class="num">1.25 / 1.09</td><td class="num">863</td><td>Forward test on demo</td></tr>
+          <tr><td>EA-003 Session Structure Gold<span class="sub">v1.1 · 2025 + 2026</span></td><td>XAUUSD M30 · IC Markets</td><td class="num pos">+$1,246.85</td><td class="num">1.29 / 1.17</td><td class="num">557</td><td>2025 on modelled ticks</td></tr>
+          <tr><td>EA-004 QQE Combo Gold<span class="sub">v1.6 · May 2025 – Oct 2026</span></td><td>XAUUSD M5 · Vantage</td><td class="num pos">+$1,586.64</td><td class="num">1.18</td><td class="num">852</td><td>Backtested</td></tr>
+          <tr><td>EA-005 Trend Engine Gold, Vantage<span class="sub">v2.0.2 · 2025 – Oct 2026</span></td><td>XAUUSD M15 · Vantage</td><td class="num pos">+$1,069.88</td><td class="num">1.22</td><td class="num">592</td><td>Forward test on demo</td></tr>
+          <tr><td>EA 006 EMA Pullback Engulfing<span class="sub">v1.02 · in-sample</span></td><td>XAUUSD M15 · Vantage</td><td class="num pos">+$1,300.67</td><td class="num">1.48</td><td class="num">222</td><td>Out-of-sample test pending</td></tr>
+          <tr><td>EA 007 CapitalGuard Replica<span class="sub">v1.00 · Jan – Nov 2026</span></td><td>BTCUSD daily · Vantage</td><td class="num pos">+$195.27</td><td class="num">3.98</td><td class="num">251</td><td>Lab KEEP · live fills worse</td></tr>
+          <tr><td>EA 009 PDH/PDL Breakout<span class="sub">v1.4 · Oct 2025 – Nov 2026</span></td><td>XAUUSD M15 · Vantage</td><td class="num pos">+$386.34</td><td class="num">1.20</td><td class="num">228</td><td>Lab KEEP · Tower <span class="neg">REJECT</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><b class="mono">Compile Check · 17 Nov 2026:</b> 414 EA codes compiled with MetaEditor · <span class="pos">379 passed</span> (331 clean, 48 with warnings) and went on to testing · <span class="neg">35 code faults</span> sent to Broken Code for repair.</p>
+    <p class="small" style="margin-top:10px">All EAs are MQL5 for MetaTrader 5, fixed 0.01 or 0.02 lots. Report images: <a href="evidence.html">report library</a> (records #19 – #28).</p>
+  </div>
+</section>
+
+<!-- 05 MQL5 -->
+<section class="slide" id="ea" aria-label="EAs on MQL5 Market">
+  <div class="wrap">
+    <p class="eyebrow">04 / On the MQL5 Market</p>
+    <h2>Two EAs you can test yourself</h2>
+    <div class="grid g2 sec">
+      <div class="card">
+        <span class="tag keep">FREE</span>
+        <h3 style="margin-top:12px">Consecutive Candle Reversal</h3>
+        <p>MetaTrader 5 · built and first tested on EURUSD M1 · version 1.3 · hedging and netting accounts · safety checks for margin, stop levels and lot step.</p>
+        <div class="btns"><a class="btn primary" data-mql5 href="https://www.mql5.com/en/market/product/200698" target="_blank" rel="noopener">Download from MQL5</a><a class="btn" href="#connect">Send feedback</a></div>
+      </div>
+      <div class="card">
+        <span class="tag">PAID</span>
+        <h3 style="margin-top:12px">Two Frame Momentum Trend</h3>
+        <p>MetaTrader 5 · recommended timeframe M15, other timeframes supported · stop-loss with breakeven at 1R · market validation passed.</p>
+        <div class="btns"><a class="btn" id="mql5-2" href="#connect">Ask a question</a></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- EAs ON MQL5 -->
-  <section class="block" id="ea">
-    <div class="wrap">
-      <div class="block-head">
-        <div><span class="eyebrow">02 / Expert Advisors</span>
-        <h2 class="display">Our EAs on the <em>MQL5</em> Market</h2></div>
-        <p class="lede">Both passed MQL5 Market validation. One is free so traders can test our work on their own broker. The other is our first paid release. Validation checks that an EA runs without technical errors; it does not test whether the EA is profitable.</p>
-      </div>
+<!-- 06 TOOLS -->
+<section class="slide" id="tools" aria-label="Tools">
+  <div class="wrap">
+    <p class="eyebrow">05 / Tools</p>
+    <h2>The test pipeline we built for our <em class="hl">own</em> work</h2>
+    <p class="lead">Windows tools that drive the MetaTrader 5 Strategy Tester. Used in order 01 → 07, or all at once through the Tower. <a href="tools.html#indian-market">Indian market tools</a> are on the tools page.</p>
+    <div class="pipe">
+      <div class="step"><div class="n">01 · v1.2.0</div><h3>Reverse Engine</h3><p>Decodes an EA from its MT5 trade history and builds a replica to compare.</p></div>
+      <div class="step"><div class="n">02 · v1.6.0</div><h3>EA Audit &amp; Fix</h3><p>Audits the logic and makes one self-contained EA file. Originals never change.</p></div>
+      <div class="step"><div class="n">03 · v2.0.0</div><h3>Compile Check</h3><p>Compiles every EA with MetaEditor, runs a smoke test, sends faults to repair.</p></div>
+      <div class="step"><div class="n">04 · v1.1.0</div><h3>Broken Code</h3><p>Repairs compile and code faults. Entries and exits are never changed.</p></div>
+      <div class="step"><div class="n">05 · v1.2.1</div><h3>Multi-TF Tester</h3><p>Same EA, same inputs, on every timeframe from M1 to H1.</p></div>
+      <div class="step"><div class="n">06 · v1.2.1</div><h3>Combination Backtester</h3><p>Searches input combinations and checks them on months it never saw.</p></div>
+      <div class="step"><div class="n">07 · v1.3.0</div><h3>Robustness Lab</h3><p>Monte Carlo, walk-forward and sensitivity, then KEEP, REVIEW or REJECT.</p></div>
+      <div class="step"><div class="n">LIBRARY</div><h3>Library tools</h3><p>Drive Organizer, MQL5 Library Builder and EA Logic DNA Analyzer keep 400+ EA codes in order.</p></div>
+      <div class="step tower"><div class="n">00 · TOWER AUTOPILOT v1.0.3</div><h3>One EA in → every test 02 – 07 → one report out</h3><p>Runs the whole pipeline by itself and writes a watermarked, locked PDF report with a verification code. A full run takes about 30 minutes plus 1 – 3 hours.</p></div>
+      <div class="step tower"><div class="n">IN DEVELOPMENT</div><h3>For your EA</h3><p>YV Strategy Audit and a web version of Decode My EA. All tools are in private use today. Ask if you would like your EA tested.</p><div class="links" style="margin-top:8px"><a href="#connect">Ask about a tool →</a><a href="factory.html">Tools Factory →</a><a href="tools.html">All tools →</a></div></div>
+    </div>
+  </div>
+</section>
 
-      <div class="eas">
-        <article class="ea-card">
-          <span class="badge free">Free</span>
-          <h3>Consecutive Candle Reversal</h3>
-          <p>Our first Expert Advisor to pass MQL5 Market validation. It waits for a run of same-direction candles and trades the reversal, with a stop-loss and take-profit on every trade.</p>
-          <dl class="ea-facts">
-            <div><dt>Platform</dt><dd>MetaTrader 5</dd></div>
-            <div><dt>Built and first tested on</dt><dd>EURUSD M1</dd></div>
-            <div><dt>Current version</dt><dd>1.3</dd></div>
-            <div><dt>Account types</dt><dd>Hedging and netting</dd></div>
-            <div><dt>Safety checks</dt><dd>Margin, stop levels, lot step</dd></div>
-            <div><dt>Price</dt><dd>Free</dd></div>
-          </dl>
-          <p class="card-note">Details as listed on the MQL5 Market in October 2026. The MQL5 product page is the official source for the current version and price.</p>
-          <div class="actions">
-            <a class="btn solid" href="https://www.mql5.com/en/market/product/200698" data-mql5 target="_blank" rel="noopener noreferrer">Download from MQL5</a>
-            <a class="btn" href="#connect" data-request="Feedback on Consecutive Candle Reversal">Send feedback</a>
-          </div>
-        </article>
+<!-- 07 METHOD -->
+<section class="slide" id="method" aria-label="Method">
+  <div class="wrap">
+    <p class="eyebrow">06 / Method</p>
+    <h2>How each EA is <em class="hl">judged</em></h2>
+    <p class="lead">Every run goes to the end, even after a gate fails, so the report shows everything that is weak.</p>
+    <div class="gates">
+      <div class="gate"><div class="n">01</div><h3>Gate 1 · Timeframes</h3><p>12 months of real ticks on M1 – H1. At least one timeframe with PF above 1.10, drawdown under 40% and 30+ trades.</p></div>
+      <div class="gate"><div class="n">02</div><h3>Gate 2 · Unseen data</h3><p>3 years. Inputs are searched on the first half only; the second half stays unseen until the end.</p></div>
+      <div class="gate"><div class="n">03</div><h3>Gate 3 · Robustness</h3><p>Monte Carlo, walk-forward and sensitivity. One failed test means REVIEW.</p></div>
+      <div class="gate"><div class="n">KEEP</div><h3>The keep line</h3><p>All gates passed, PF 1.30 or more and drawdown under 30%. Nothing below it is called final.</p></div>
+    </div>
+    <div class="grid g4 sec">
+      <div class="card"><h3>Define</h3><p>Idea, rules and risk limits are written down first.</p></div>
+      <div class="card"><h3>Build and audit</h3><p>Code with safeguards, then audit it.</p></div>
+      <div class="card"><h3>Test</h3><p>Across timeframes and brokers, then forward test on demo.</p></div>
+      <div class="card"><h3>Publish</h3><p>Results go out good or bad. Next changes come from evidence.</p></div>
+    </div>
+  </div>
+</section>
 
-        <article class="ea-card">
-          <span class="badge paid">Paid</span>
-          <h3>Two Frame Momentum Trend</h3>
-          <p>Uses two timeframes: a higher one to set the direction and the chart timeframe to time the entry. Every trade has a stop-loss, and the stop moves to breakeven once the trade reaches 1R.</p>
-          <dl class="ea-facts">
-            <div><dt>Platform</dt><dd>MetaTrader 5</dd></div>
-            <div><dt>Recommended timeframe</dt><dd>M15</dd></div>
-            <div><dt>Other timeframes</dt><dd>Supported</dd></div>
-            <div><dt>Risk control</dt><dd>Stop-loss, breakeven at 1R</dd></div>
-            <div><dt>Market validation</dt><dd>Passed</dd></div>
-            <div><dt>Price</dt><dd>See MQL5 page</dd></div>
-          </dl>
-          <p class="card-note">The MQL5 product page is the official source for the current version, price and test results.</p>
-          <div class="actions">
-            <a class="btn solid" href="#connect" data-mql5-2 target="_blank" rel="noopener noreferrer">View on MQL5</a>
-            <a class="btn" href="#connect" data-request="Question about Two Frame Momentum Trend">Ask a question</a>
-          </div>
-        </article>
+<!-- 08 CONNECT -->
+<section class="slide" id="connect" aria-label="Connect">
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">07 / Connect</p>
+      <h2>Follow the work or <em class="hl">get in touch</em></h2>
+      <p class="lead">Custom EA or strategy testing, access to a tool, feedback on an EA, or broker and IB collaboration.</p>
+      <div class="btns" id="socials"><a class="btn primary" href="mailto:hello@yvorbit.com">hello@yvorbit.com</a></div>
+      <div class="links">
+        <a href="about.html">About</a>
+        <a href="evidence.html">Report library</a>
+        <a href="tools.html">Tools</a>
+        <a href="factory.html">Tools Factory</a>
+        <a href="risk.html">Risk disclosure</a>
+        <a href="privacy.html">Privacy</a>
       </div>
     </div>
-  </section>
-
-
-  <!-- EA LIBRARY (final locked versions, tested only) -->
-  <section class="block" id="library">
-    <div class="wrap">
-      <div class="block-head">
-        <div><span class="eyebrow">03 / EA Library</span>
-        <h2 class="display">Final versions. <em>Tested</em> only.</h2></div>
-        <p class="lede">Every EA below is a locked final version with a published MT5 backtest. Versions that were never tested are not listed. Tested means backtested on past prices, not proven in live trading.</p>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:14px">
+        <svg width="40" height="45" viewBox="32 24 136 152" aria-hidden="true"><path d="M32 24H69.3L100 75.2L130.7 24H168L100 137.3Z" fill="#F4F1EA"/><path d="M84 126.7L100 153.3L116 126.7V176H84Z" fill="#F4F1EA"/></svg>
+        <div><div style="font-family:var(--display);font-weight:600;letter-spacing:5px">ORBIT</div><div class="small">Tested. Not promised.</div></div>
       </div>
-
-      <div class="funnel" aria-label="How the library is checked">
-        <div><strong>416</strong><span>EA codes in the library, every one written in MQL5</span></div>
-        <div><strong>414</strong><span>compile without errors in MetaEditor (2 still need a fix)</span></div>
-        <div><strong>340</strong><span>of 524 short smoke backtests took trades (10 Nov 2026)</span></div>
-        <div><strong>8</strong><span>locked final versions with a full backtest, listed here</span></div>
-      </div>
-
-      <div class="lib-grid">
-          <article class="lib-card">
-            <div class="lib-top"><span class="lib-id">EA-001</span><span class="lib-ver">v4.3</span></div>
-            <h3>Structure Engine Gold</h3>
-            <p class="lib-meta">XAUUSD · M30 · XM Global</p>
-            <div class="lib-res"><strong class="pos">+$875.42</strong><span>PF 1.15</span></div>
-            <p class="lib-meta">521 trades · Jan 2025–Oct 2026</p>
-            <div class="chips"><span class="chip ok">Backtested</span><span class="chip warn">Forward test on demo</span></div>
-            <a class="lib-link" href="#record-19">Open the report <span aria-hidden="true">&rarr;</span></a>
-          </article>
-          <article class="lib-card">
-            <div class="lib-top"><span class="lib-id">EA-002</span><span class="lib-ver">v2.1</span></div>
-            <h3>Trend Engine Gold</h3>
-            <p class="lib-meta">XAUUSD · M15 (H1 trend) · E-Global Trade</p>
-            <div class="lib-res"><strong class="pos">+$1,624.96</strong><span>PF 1.25 / 1.09</span></div>
-            <p class="lib-meta">863 trades · 2025 + 2026</p>
-            <div class="chips"><span class="chip ok">Backtested</span><span class="chip warn">Forward test on demo</span></div>
-            <a class="lib-link" href="#record-20">Open the report <span aria-hidden="true">&rarr;</span></a>
-          </article>
-          <article class="lib-card">
-            <div class="lib-top"><span class="lib-id">EA-003</span><span class="lib-ver">v1.1</span></div>
-            <h3>Session Structure Gold</h3>
-            <p class="lib-meta">XAUUSD · M30 · IC Markets</p>
-            <div class="lib-res"><strong class="pos">+$1,246.85</strong><span>PF 1.29 / 1.17</span></div>
-            <p class="lib-meta">557 trades · 2025 + 2026</p>
-            <div class="chips"><span class="chip ok">Backtested</span><span class="chip warn">2025 on modelled ticks</span></div>
-            <a class="lib-link" href="#record-22">Open the report <span aria-hidden="true">&rarr;</span></a>
-          </article>
-          <article class="lib-card">
-            <div class="lib-top"><span class="lib-id">EA-004</span><span class="lib-ver">v1.6</span></div>
-            <h3>QQE Combo Gold</h3>
-            <p class="lib-meta">XAUUSD · M5 · Vantage</p>
-            <div class="lib-res"><strong class="pos">+$1,586.64</strong><span>PF 1.18</span></div>
-            <p class="lib-meta">852 trades · May 2025–Oct 2026</p>
-            <div class="chips"><span class="chip ok">Backtested</span></div>
-            <a class="lib-link" href="#record-24">Open the report <span aria-hidden="true">&rarr;</span></a>
-          </article>
-          <article class="lib-card">
-            <div class="lib-top"><span class="lib-id">EA-005</span><span class="lib-ver">v2.0.2</span></div>
-            <h3>Trend Engine Gold, Vantage</h3>
-            <p class="lib-meta">XAUUSD · M15 · Vantage</p>
-            <div class="lib-res"><strong class="pos">+$1,069.88</strong><span>PF 1.22</span></div>
-            <p class="lib-meta">592 trades · Jan 2025–Oct 2026</p>
-            <div class="chips"><span class="chip ok">Backtested</span><span class="chip warn">Forward test on demo</span></div>
-            <a class="lib-link" href="#record-25">Open the report <span aria-hidden="true">&rarr;</span></a>
-          </article>
-          <article class="lib-card">
-            <div class="lib-top"><span class="lib-id">EA 006</span><span class="lib-ver">v1.02</span></div>
-            <h3>EMA Trend + Pullback + Engulfing</h3>
-            <p class="lib-meta">XAUUSD · M15 (H1 filter) · Vantage</p>
-            <div class="lib-res"><strong class="pos">+$1,300.67</strong><span>PF 1.48</span></div>
-            <p class="lib-meta">222 trades · in-sample</p>
-            <div class="chips"><span class="chip ok">Backtested</span><span class="chip warn">Out-of-sample test pending</span></div>
-            <a class="lib-link" href="#record-26">Open the report <span aria-hidden="true">&rarr;</span></a>
-          </article>
-          <article class="lib-card">
-            <div class="lib-top"><span class="lib-id">EA 007</span><span class="lib-ver">v1.00</span></div>
-            <h3>CapitalGuard Replica</h3>
-            <p class="lib-meta">BTCUSD · daily levels · Vantage</p>
-            <div class="lib-res"><strong class="pos">+$195.27</strong><span>PF 3.98</span></div>
-            <p class="lib-meta">251 trades · Jan–Nov 2026</p>
-            <div class="chips"><span class="chip ok">Backtested</span><span class="chip ok">Robustness Lab: KEEP</span><span class="chip warn">Live fills much worse</span></div>
-            <a class="lib-link" href="#record-27">Open the report <span aria-hidden="true">&rarr;</span></a>
-          </article>
-          <article class="lib-card">
-            <div class="lib-top"><span class="lib-id">EA 009</span><span class="lib-ver">v1.4 locked</span></div>
-            <h3>PDH/PDL Breakout</h3>
-            <p class="lib-meta">XAUUSD · M15 · Vantage</p>
-            <div class="lib-res"><strong class="pos">+$386.34</strong><span>PF 1.20</span></div>
-            <p class="lib-meta">228 trades · Oct 2025–Nov 2026</p>
-            <div class="chips"><span class="chip ok">Backtested</span><span class="chip ok">Robustness Lab: KEEP</span></div>
-            <a class="lib-link" href="#record-28">Open the report <span aria-hidden="true">&rarr;</span></a>
-          </article>
-      </div>
-      <p class="fine ledger-note">Each result is copied from the MT5 report linked on the card and is also in the <a href="#results">test record</a>. PF is profit factor; two values mean two separate years. Fixed 0.01 or 0.02 lot. Smoke backtests use default inputs over the last 1 to 6 months and only show that an EA runs; their results are not published as performance.</p>
+      <p class="risk" style="margin-top:18px">Trading leveraged products such as forex, gold and crypto CFDs carries a high risk of loss. Backtests and reports describe past behaviour, are not investment advice and do not promise future results. Test any EA on a demo account first. <a href="risk.html">Full risk disclosure</a>.</p>
+      <p class="small" style="margin-top:14px">© 2026 YV Orbit · yvorbit.com</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- TOOLS -->
-  <section class="block" id="tools">
-    <div class="wrap">
-      <div class="block-head">
-        <div><span class="eyebrow">04 / Tools</span>
-        <h2 class="display">Tools we built for our <em>own</em> work</h2></div>
-        <p class="lede">Most EA problems are found too late, after hours of backtesting. These tools move the checks earlier and make testing repeatable. None of them is sold or publicly downloadable yet: eight are in private use, with access given case by case, and three are in development.</p>
-      </div>
-      <div class="steps">
-        <div class="step"><h3>Check the rules and code</h3><p><a href="tools.html#strategy-audit">YV Strategy Audit</a> (in development), <a href="tools.html#ea-audit">YV EA Audit</a>, <a href="tools.html#compile-check">Compile Check</a> and <a href="tools.html#broken-code">Broken Code</a> (in private use).</p></div>
-        <div class="step"><h3>Test</h3><p><a href="tools.html#multitf-tester">YV Multi-Timeframe Tester</a> (in private use) and <a href="tools.html#combination-backtester">YV Combination Backtester</a> (new, in development).</p></div>
-        <div class="step"><h3>Judge the results</h3><p><a href="tools.html#robustness-lab">YV Orbit Robustness Lab</a> (new, in private use) runs Monte Carlo, walk-forward and sensitivity tests and gives keep, review or reject.</p></div>
-        <div class="step"><h3>Study another EA</h3><p><a href="tools.html#reverse-engine">YV Reverse Engine</a> (in private use) and <a href="tools.html#decode-my-ea">YV Decode My EA</a> (new, in development).</p></div>
-      </div>
-      <div class="actions" style="margin-top:28px">
-        <a class="btn solid" href="factory.html">Enter the Tools Factory</a>
-        <a class="btn" href="tools.html">See all 11 tools</a>
-        <a class="btn" href="#connect">Ask about a tool</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- METHOD -->
-  <section class="block" id="method">
-    <div class="wrap">
-      <div class="block-head">
-        <div><span class="eyebrow">05 / Method</span>
-        <h2 class="display">How each EA is <em>built</em></h2></div>
-        <p class="lede">A result only means something when the rules and test conditions are known. The same four steps apply to every project on the record.</p>
-      </div>
-      <div class="steps">
-        <div class="step"><h3>Define</h3><p>Write down the idea, market, timeframe, entry and exit rules and risk limits before any code.</p></div>
-        <div class="step"><h3>Build and audit</h3><p>Code the rules with explicit safeguards, then audit the code and indicators before testing.</p></div>
-        <div class="step"><h3>Test</h3><p>Backtest across timeframes and brokers, then forward test on a live chart.</p></div>
-        <div class="step"><h3>Publish and review</h3><p>Post the result, good or bad, and decide the next change from the evidence.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONNECT -->
-  <section class="connect" id="connect">
-    <div class="wrap connect-grid">
-      <div>
-        <div><span class="eyebrow">06 / Connect</span>
-        <h2 class="display" id="contact">Follow the work or <em>get in touch</em></h2></div>
-        <p class="lede">New tests, EA updates and tool releases are posted on these channels first. Questions about our EAs, the tools or a strategy you want tested are welcome. Access requests for the tools are answered personally; there is no automatic sign-up.</p>
-        <div class="socials" data-socials></div>
-      </div>
-
-      <form class="form" id="contact-form" novalidate>
-        <h3>Send a message</h3>
-        <p>Tell us what you need and how to reach you. Fields marked * are required.</p>
-        <div class="form-row">
-          <div class="field"><label for="f-name">Name *</label><input type="text" id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="field-error" id="e-name" aria-live="polite"></span></div>
-          <div class="field"><label for="f-reply">Email or WhatsApp (optional)</label><input type="text" id="f-reply" name="reply" autocomplete="email" inputmode="email" aria-describedby="e-reply"><span class="field-error" id="e-reply" aria-live="polite"></span></div>
-        </div>
-        <div class="field">
-          <label for="f-topic">Topic</label>
-          <select id="f-topic" name="topic">
-            <option>Feedback on Consecutive Candle Reversal</option>
-            <option>Question about Two Frame Momentum Trend</option>
-            <option>Access to YV EA Audit</option>
-            <option>Access to YV Multi-Timeframe Tester</option>
-            <option>Access to YV Reverse Engine</option>
-            <option>Question about YV Strategy Audit</option>
-            <option>Question about YV Combination Backtester</option>
-            <option>Question about YV Orbit Robustness Lab</option>
-            <option>Question about YV Decode My EA</option>
-            <option>Custom EA or strategy testing</option>
-            <option>Broker or IB collaboration</option>
-            <option>Something else</option>
-          </select>
-        </div>
-        <div class="field"><label for="f-message">Message *</label><textarea id="f-message" name="message" required aria-describedby="e-message"></textarea><span class="field-error" id="e-message" aria-live="polite"></span></div>
-        <button class="btn solid" type="submit">Send message</button>
-        <p class="form-route" data-form-route></p>
-        <p class="form-msg" role="status" aria-live="polite"></p>
-        <p class="form-route">See the <a href="privacy.html">privacy notice</a> for how messages are handled.</p>
-      </form>
-    </div>
-  </section>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-row">
-      <a class="logo" href="#top" aria-label="YV Orbit, back to top"><svg class="logo-sym" viewBox="28 20 144 160" aria-hidden="true"><path d="M32 24H69.3L100 75.2L130.7 24H168L100 137.3Z"/><path d="M84 126.7L100 153.3L116 126.7V176H84Z"/></svg><span class="logo-word">ORBIT</span></a>
-      <span>© <span data-year>2026</span> YV Orbit. yvorbit.com</span>
-    </div>
-    <ul class="footer-links">
-      <li><a href="about.html">About</a></li>
-      <li><a href="evidence.html">Report library</a></li>
-      <li><a href="tools.html">Tools</a></li><li><a href="factory.html">Tools Factory</a></li>
-      <li><a href="#connect">Contact</a></li>
-      <li><a href="risk.html">Risk disclosure</a></li>
-      <li><a href="privacy.html">Privacy</a></li>
-    </ul>
-    <p class="risk">Trading leveraged products such as forex, CFDs, metals and crypto carries a high risk of losing money. Backtests, forward tests and reports on this site describe past behaviour under specific settings and are shared for research and education. They are not investment advice and do not guarantee future results. Test any EA on a demo account before using it live. <a href="risk.html" style="color:var(--ivory)">Full risk disclosure</a>.</p>
-  </div>
-</footer>
-
-<div class="lightbox" role="dialog" aria-modal="true" aria-label="Test report">
-  <button class="close" type="button" aria-label="Close report">&times;</button>
-  <figure><img alt=""><figcaption></figcaption></figure>
+<div class="ctrl" aria-label="Slide controls">
+  <button class="round" id="prev" type="button" aria-label="Previous slide"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+  <div class="mid"><div class="dots" id="dots"></div><span class="count" id="count" aria-live="polite"></span></div>
+  <button class="round fill" id="next" type="button" aria-label="Next slide"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
 </div>
 
 <script src="assets/config.js"></script>
 <script src="assets/records.js"></script>
-<script src="assets/site.js"></script>
-<script src="assets/fx.js"></script>
-<script src="assets/orbit-bg.js"></script>
 <script>
 (function(){
-  var t=new URLSearchParams(location.search).get('topic'),sel=document.getElementById('f-topic');
-  if(!t||!sel)return;
-  for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===t){sel.selectedIndex=i;break;}}
+  var C = window.YV_CONFIG || {}, R = window.YV_RECORDS || [];
+  function esc(v){ return String(v).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function setAll(sel, v){ Array.prototype.forEach.call(document.querySelectorAll(sel), function(el){ el.textContent = v; }); }
+  // counts from the record (same rules as the report library)
+  if (R.length) {
+    var tests = R.filter(function(r){ return r.pf !== null && r.pf !== undefined; });
+    setAll('[data-n-tests]', tests.length);
+    setAll('[data-n-win]', tests.filter(function(r){ return r.pf >= 1; }).length);
+    setAll('[data-n-loss]', tests.filter(function(r){ return r.pf < 1; }).length);
+    setAll('[data-n-updates]', R.filter(function(r){ return r.kind === 'update'; }).length);
+    setAll('[data-n-tower]', R.filter(function(r){ return r.source === 'tower'; }).length);
+    setAll('[data-n-images]', R.map(function(r){ return r.img; }).filter(function(v,i,a){ return a.indexOf(v) === i; }).length);
+    var money = function(n){ return n === null || n === undefined ? '—' : (n < 0 ? '−$' : '+$') + Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); };
+    var kind = function(r){ return r.source === 'tower' ? 'Tower run' : r.kind === 'forward' ? 'Forward test' : r.kind === 'update' ? 'Update' : 'Backtest'; };
+    document.getElementById('ledger').innerHTML = R.slice().reverse().map(function(r){
+      var tone = r.pf === null || r.pf === undefined ? '' : r.pf >= 1 ? 'pos' : 'neg';
+      var n = r.trades !== null && r.trades !== undefined ? r.trades : (r.deals ? r.deals + ' deals' : '—');
+      return '<tr><td class="num">' + esc(r.id) + '</td><td><a href="evidence.html#record-' + encodeURIComponent(r.id) + '">' + esc(r.name) + '</a></td><td>' + kind(r) + '</td><td>' + esc(r.symbol) + ' · ' + esc(r.tf || '—') + '</td><td class="num">' + esc(n) + '</td><td class="num ' + tone + '">' + money(r.net) + '</td><td class="num ' + tone + '">' + (r.pf === null || r.pf === undefined ? '—' : r.pf.toFixed(2)) + '</td></tr>';
+    }).join('');
+  }
+  // links from assets/config.js
+  if (C.mql5Product) Array.prototype.forEach.call(document.querySelectorAll('[data-mql5]'), function(a){ a.href = C.mql5Product; });
+  if (C.mql5Product2) { var m2 = document.getElementById('mql5-2'); m2.href = C.mql5Product2; m2.textContent = 'View on MQL5'; m2.target = '_blank'; m2.rel = 'noopener'; }
+  var SOC = [['whatsapp','WhatsApp', C.whatsapp ? 'https://wa.me/' + C.whatsapp : ''],['instagram','Instagram',C.instagram],['linkedin','LinkedIn',C.linkedin],['telegram','Telegram',C.telegram],['threads','Threads',C.threads],['facebook','Facebook',C.facebook],['tradingview','TradingView',C.tradingview],['x','X',C.x],['youtube','YouTube',C.youtube]];
+  var box = document.getElementById('socials');
+  if (box) {
+    var html = C.email ? '<a class="btn primary" href="mailto:' + esc(C.email) + '">' + esc(C.email) + '</a>' : '';
+    SOC.forEach(function(s){ if (s[2]) html += '<a class="btn" href="' + esc(s[2]) + '" target="_blank" rel="noopener">' + s[1] + '</a>'; });
+    if (html) box.innerHTML = html;
+  }
+
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var dotsBox = document.getElementById('dots');
+  var count = document.getElementById('count');
+  var cur = -1;
+
+  slides.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Go to ' + s.getAttribute('aria-label'));
+    b.addEventListener('click', function(){ go(i); });
+    dotsBox.appendChild(b);
+  });
+  var dots = Array.prototype.slice.call(dotsBox.children);
+
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+
+  function go(i, fromHash){
+    if (i < 0 || i >= slides.length || i === cur) return;
+    slides.forEach(function(s, k){
+      s.classList.toggle('is-active', k === i);
+      s.classList.toggle('is-left', k < i);
+      s.setAttribute('aria-hidden', k === i ? 'false' : 'true');
+      if (k === i) s.removeAttribute('inert'); else s.setAttribute('inert', '');
+    });
+    var id = slides[i].id;
+    navLinks.forEach(function(a){ a.setAttribute('aria-current', a.getAttribute('href') === '#' + id ? 'true' : 'false'); });
+    dots.forEach(function(d, k){ d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    count.textContent = pad(i + 1) + ' / ' + pad(slides.length);
+    slides[i].scrollTop = 0;
+    cur = i;
+    if (!fromHash && location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+  }
+  function byId(id){ for (var k = 0; k < slides.length; k++) if (slides[k].id === id) return k; return -1; }
+
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var k = byId(a.getAttribute('href').slice(1));
+    if (k > -1) { e.preventDefault(); go(k); slides[k].focus({preventScroll:true}); }
+  });
+  document.getElementById('prev').addEventListener('click', function(){ go(Math.max(0, cur - 1)); });
+  document.getElementById('next').addEventListener('click', function(){ go(cur + 1 < slides.length ? cur + 1 : 0); });
+
+  document.addEventListener('keydown', function(e){
+    var t = e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(Math.min(slides.length - 1, cur + 1)); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(Math.max(0, cur - 1)); }
+    else if (e.key === 'Home') { go(0); } else if (e.key === 'End') { go(slides.length - 1); }
+  });
+
+  // wheel: change slide only when the current slide is at its top / bottom edge
+  var lock = false;
+  document.getElementById('deck').addEventListener('wheel', function(e){
+    if (lock || Math.abs(e.deltaY) < 30) return;
+    var inner = e.target.closest && e.target.closest('.tbl');
+    if (inner && inner.scrollHeight > inner.clientHeight + 2) {
+      var innerTop = inner.scrollTop <= 0, innerBottom = inner.scrollTop + inner.clientHeight >= inner.scrollHeight - 2;
+      if ((e.deltaY > 0 && !innerBottom) || (e.deltaY < 0 && !innerTop)) return;
+    }
+    var s = slides[cur];
+    var atBottom = s.scrollTop + s.clientHeight >= s.scrollHeight - 2;
+    var atTop = s.scrollTop <= 0;
+    if (e.deltaY > 0 && atBottom && cur < slides.length - 1) { go(cur + 1); }
+    else if (e.deltaY < 0 && atTop && cur > 0) { go(cur - 1); }
+    else return;
+    lock = true; setTimeout(function(){ lock = false; }, 800);
+  }, {passive:true});
+
+  // swipe
+  var sx = 0, sy = 0;
+  document.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (e.target.closest && e.target.closest('.tbl')) return; // let wide tables scroll
+      go(dx < 0 ? Math.min(slides.length - 1, cur + 1) : Math.max(0, cur - 1));
+    }
+  }, {passive:true});
+
+  slides.forEach(function(s){ s.setAttribute('tabindex', '-1'); });
+  window.addEventListener('hashchange', function(){ var k = byId(location.hash.slice(1)); if (k > -1) go(k, true); });
+  var start = byId(location.hash.slice(1));
+  go(start > -1 ? start : 0, true);
 })();
 </script>
 </body>

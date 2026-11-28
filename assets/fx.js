@@ -35,12 +35,12 @@
 
   /* ---------- hero orbit ----------
      Each satellite is one published test. Its distance from the
-     core is its profit factor; the dashed blue ring is PF 1.00.
+     core is its profit factor; the dashed ring is PF 1.00.
      Inside the ring lost money, outside made money.            */
   var canvas = $(".hero-canvas"), anchor = $(".hero-mark");
   if (canvas && anchor && canvas.getContext) {
     var ctx = canvas.getContext("2d");
-    var POS = "#EEF2F8", NEG = "#EEF2F8",  /* satellites off-white (v3); distance from the dashed ring shows win/loss */ GOLD = css("--accent", "#7CC4FF"), COOL = css("--cool", "#9DB4D8");
+    var POS = css("--pos-text", "#9BD3A9"), NEG = css("--neg", "#EE9A8E"), GOLD = css("--accent", "#8FBC99"), COOL = css("--cool", "#7FA98B");
     var W, H, dpr, cx, cy, base, tilt = -0.2, squash = 0.36, mx = 0, my = 0, tmx = 0, tmy = 0;
     var stars = [];
     var sats = tests.map(function (r, i) {
@@ -157,8 +157,9 @@
     var groupOf = function (b) { var id = b.getAttribute("data-id"); return R.filter(function (r) { return r.img === (byId[id] || {}).img; }); };
     var F = [
       ["all", "All reports", function () { return true; }],
+      ["tower", "Tower runs", function (g) { return g.some(function (r) { return r.source === "tower"; }); }],
       ["lib", "EA Library final versions", function (g) { return g.some(function (r) { return r.ea; }); }],
-      ["old", "Earlier tests", function (g) { return !g.some(function (r) { return r.ea; }); }],
+      ["old", "Earlier tests", function (g) { return !g.some(function (r) { return r.ea || r.source === "tower"; }); }],
       ["win", "Made money", function (g) { return g.some(function (r) { return r.pf !== null && r.pf >= 1; }); }],
       ["loss", "Lost money", function (g) { return g.some(function (r) { return r.pf !== null && r.pf < 1; }); }]
     ];
@@ -177,6 +178,8 @@
     // newest first: library reports at the top
     shots.slice().reverse().forEach(function (s) { if (groupOf(s).some(function (r) { return r.ea; })) gal.insertBefore(s, gal.firstChild); });
     shots.forEach(function (s) { if (groupOf(s).some(function (r) { return r.ea; })) s.classList.add("is-lib"); });
+    // Tower runs above the library, newest first
+    shots.forEach(function (s) { if (groupOf(s).some(function (r) { return r.source === "tower"; })) gal.insertBefore(s, gal.firstChild); });
   }
 
   /* ---------- count-up on hero numbers ---------- */

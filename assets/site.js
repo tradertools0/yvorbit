@@ -17,6 +17,7 @@
   }
   function pfText(p) { return p === null || p === undefined ? "—" : p.toFixed(2); }
   function kindLabel(k) { return k === "forward" ? "Forward test" : k === "update" ? "Update" : "Backtest"; }
+  function kindLab(r) { return r.source === "tower" ? "Tower run" : kindLabel(r.kind); }
   function tone(r) { return r.pf === null ? "" : r.pf >= 1 ? "pos" : "neg"; }
 
   /* ---------- year ---------- */
@@ -97,6 +98,7 @@
     return s === "tester" ? "Includes the MT5 Strategy Tester results screen"
          : s === "account" ? "Summary graphic of an account's trade log"
          : s === "report" ? "YV Orbit summary graphic of a written trade report (the report itself is not published)"
+         : s === "tower" ? "Page 1 of a YV Orbit Tower report: MT5 Strategy Tester runs on real ticks, then 3 years of combination and robustness tests"
          : "Summary graphic made from the tester results";
   }
   // Re-derive net and PF from gross figures where the report shows them.
@@ -189,12 +191,14 @@
   /* ---------- summary counts ---------- */
   var nWin = tests.filter(function (r) { return r.pf >= 1; }).length;
   var nLoss = tests.length - nWin;
-  var nUpd = R.length - tests.length;
+  var nUpd = R.filter(function (r) { return r.kind === "update"; }).length;
+  var nNoRes = R.length - tests.length - nUpd;
   var nFlag = R.filter(function (r) { return r.check || (arithmetic(r) && !arithmetic(r).ok); }).length;
   var setText = function (sel, v) { $$(sel).forEach(function (el) { el.textContent = v; }); };
   setText("[data-n-tests]", tests.length);
   setText("[data-n-entries]", R.length);
   setText("[data-n-updates]", nUpd);
+  setText("[data-n-nores]", nNoRes);
   setText("[data-n-win]", nWin);
   setText("[data-n-loss]", nLoss);
   setText("[data-n-flag]", nFlag);
@@ -223,7 +227,7 @@
       return '<tr data-id="' + r.id + '">' +
         '<td class="name"><button type="button" class="row-open" data-open="' + r.id + '"><strong>' + esc(r.name) + "</strong><span>" + esc(sub) + "</span>" +
           (flagged(r) ? '<em class="flag">Data note</em>' : "") + '<span class="sr-only">. Open report ' + r.id + "</span></button></td>" +
-        '<td class="kind-cell"><span class="kind ' + r.kind + '">' + kindLabel(r.kind) + "</span></td>" +
+        '<td class="kind-cell"><span class="kind ' + r.kind + '">' + kindLab(r) + "</span></td>" +
         '<td class="num hide-s">' + countText(r) + "</td>" +
         '<td class="num hide-m">' + (r.win === null ? "—" : r.win.toFixed(1) + "%") + "</td>" +
         '<td class="num net ' + tone(r) + '">' + money(r.net) + '<span class="pf-inline">PF ' + pfText(r.pf) + "</span></td>" +
@@ -270,7 +274,7 @@
       return '<button class="shot" type="button" data-id="' + r.id + '">' +
         '<img loading="lazy" decoding="async" width="480" height="480" src="' + thumb + '" alt="Report image: ' + esc(title) + ", " + esc(r.symbol + (r.tf !== "—" ? " " + r.tf : "")) + '"' +
         ' onerror="this.onerror=null;this.src=\'assets/evidence/' + r.img + '\'">' +
-        '<div class="cap"><span class="kind ' + r.kind + '">' + kindLabel(r.kind) + '</span> <span class="rid">Record ' + ids + "</span>" + flag +
+        '<div class="cap"><span class="kind ' + r.kind + '">' + kindLab(r) + '</span> <span class="rid">Record ' + ids + "</span>" + flag +
         "<strong>" + esc(title) + '</strong><span class="meta">' + esc(r.symbol + (r.tf !== "—" ? " " + r.tf : "")) + " · " + esc(r.period || "Period not shown") +
         '</span><span class="src">' + sourceLabel(r.source) + '</span><span class="result">' + res + "</span></div></button>";
     }).join("");
@@ -299,7 +303,7 @@
     var sharedWith = R.filter(function (q) { return q.img === r.img && q.id !== r.id; });
     var grossNote = r.pf === null ? "Not applicable to an update" : "Not shown on report";
     var html =
-      '<p class="rec-id">Record #' + esc(r.id) + '</p><span class="kind ' + r.kind + '">' + kindLabel(r.kind) + "</span>" +
+      '<p class="rec-id">Record #' + esc(r.id) + '</p><span class="kind ' + r.kind + '">' + kindLab(r) + "</span>" +
       '<h3 id="lb-title">' + esc(r.name) + "</h3>" +
       '<p class="src">' + sourceLabel(r.source) + (sharedWith.length ? ". Same image as record " + sharedWith.map(function (q) { return "#" + q.id; }).join(", ") : "") + ".</p>" +
       '<h4>Result</h4><dl>' +

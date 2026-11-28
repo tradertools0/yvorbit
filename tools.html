@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#040A1C">
+<meta name="theme-color" content="#0E2E21">
 <meta name="color-scheme" content="dark">
 <script>document.documentElement.className+=" js"</script>
 <title>YV Orbit Tools | MT5 EA Audit, Backtesting and Reverse Engineering</title>
@@ -23,7 +23,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Orbitron:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -49,13 +49,13 @@
 
 <style>
 .tool-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
-.tool-tabs button{font:500 14px/1 Inter,sans-serif;padding:10px 16px;border-radius:999px;border:1px solid rgba(226,236,250,.22);background:rgba(10,21,50,.6);color:#EEF2F8;cursor:pointer}
-.tool-tabs button[aria-pressed="true"]{background:#EEF2F8;border-color:#EEF2F8;color:#04102A}
-.tool-tabs button:focus-visible{outline:2px solid #7CC4FF;outline-offset:2px}
+.tool-tabs button{font:500 14px/1 Inter,sans-serif;padding:10px 16px;border-radius:999px;border:1px solid rgba(232,240,234,.22);background:rgba(21,57,42,.6);color:#F4F1EA;cursor:pointer}
+.tool-tabs button[aria-pressed="true"]{background:#F4F1EA;border-color:#F4F1EA;color:#0E2E21}
+.tool-tabs button:focus-visible{outline:2px solid #8FBC99;outline-offset:2px}
 .tool-tabs .n{font-family:"IBM Plex Mono",monospace;margin-left:6px;opacity:.75}
-.tool.is-new h3::after{content:"New";font:600 11px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-left:10px;padding:4px 8px;border-radius:999px;background:rgba(124,196,255,.18);color:#B5DCFF;border:1px solid rgba(124,196,255,.45);vertical-align:middle}
+.tool.is-new h3::after{content:"New";font:600 11px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-left:10px;padding:4px 8px;border-radius:999px;background:rgba(143,188,153,.18);color:#BFDCC6;border:1px solid rgba(143,188,153,.45);vertical-align:middle}
 .tool[hidden]{display:none}
-.tool-group-note{color:#93A2BF;margin:-12px 0 24px;max-width:70ch}
+.tool-group-note{color:#B8C9BE;margin:-12px 0 24px;max-width:70ch}
 </style>
 
 <main id="top" tabindex="-1">
@@ -63,7 +63,7 @@
     <div class="wrap">
       <p class="kicker">In-house tools</p>
       <h1 style="font-size:clamp(32px,4.6vw,56px);max-width:18ch">Tools we built for our own work</h1>
-      <p class="lede">Most EA problems are found too late, after hours of backtesting. These tools move the checks earlier and make testing repeatable. None of them is sold or publicly downloadable yet: eight are in private use, with access given case by case, and three are still being built.</p>
+      <p class="lede">Most EA problems are found too late, after hours of backtesting. These tools move the checks earlier and make testing repeatable. None of them is sold or publicly downloadable yet; access to the ones in private use is given case by case. MetaTrader 5 tools come first. <a href="#indian-market">Indian market tools</a> (NSE and MCX) are listed at the end, as information only: no Indian market test results are published on this site.</p>
     </div>
   </section>
 
@@ -76,7 +76,7 @@
       <div class="steps">
         <div class="step"><h3>Check the rules and code</h3><p><a href="#strategy-audit">YV Strategy Audit</a> checks the written rules. <a href="#ea-audit">YV EA Audit</a>, <a href="#ea-audit-fix">Audit &amp; Fix</a>, <a href="#compile-check">Compile Check</a> and <a href="#broken-code">Broken Code</a> check and repair the MQL5 code.</p></div>
         <div class="step"><h3>Test</h3><p><a href="#multitf-tester">YV Multi-Timeframe Tester</a> runs one EA on every timeframe. <a href="#combination-backtester">YV Combination Backtester</a> runs it across input combinations.</p></div>
-        <div class="step"><h3>Judge the results</h3><p><a href="#robustness-lab">YV Orbit Robustness Lab</a> runs Monte Carlo, walk-forward and sensitivity tests and gives keep, review or reject.</p></div>
+        <div class="step"><h3>Judge the results</h3><p><a href="#robustness-lab">YV Orbit Robustness Lab</a> runs Monte Carlo, walk-forward and sensitivity tests and gives keep, review or reject. The <a href="#tower">YV Orbit Tower</a> runs the whole line on one EA by itself.</p></div>
         <div class="step"><h3>Study another EA</h3><p><a href="#reverse-engine">YV Reverse Engine</a> and <a href="#decode-my-ea">YV Decode My EA</a> work out how a third-party EA trades from its history.</p></div>
       </div>
     </div>
@@ -161,7 +161,7 @@
 
 
         <article class="tool is-new" id="robustness-lab" data-status="private"><span id="robustness-scorecard"></span>
-          <span class="platform">Windows app, no setup needed · v1.2.4</span>
+          <span class="platform">Windows app, no setup needed · v1.3.0</span>
           <h3>YV Orbit Robustness Lab</h3>
           <p>Takes an EA through four tests in MetaTrader 5 and gives one verdict. It is the working version of the Robustness Scorecard idea, and it is what decides whether an EA in our library is kept.</p>
           <a class="tool-shot" href="assets/tools/yv-robustness-lab.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/tools/yv-robustness-lab.jpg" width="1366" height="728" alt="YV Orbit Robustness Lab screen: pipeline of base, combinations, shortlist, Monte Carlo, walk-forward and sensitivity, with a sensitivity grid and a KEEP verdict"><span class="sr-only"> (opens full-size image)</span></a>
@@ -177,18 +177,40 @@
             <div class="verdicts">
               <span class="v-ok">Keep</span><span class="v-mid">Review</span><span class="v-bad">Reject</span><span class="v-mid">No trades</span><span class="v-bad">Broken</span>
             </div>
-            <dl class="tool-facts"><dt>For</dt><dd>Deciding which EAs and settings deserve a forward test</dd><dt>Needs</dt><dd>Windows with MetaTrader 5 installed</dd><dt>Used on</dt><dd>EA 007 and EA 009: both KEEP</dd><dt>Limits</dt><dd>Built on backtests, so it shares their limits. A KEEP is a reason to forward test, not a promise of live profit.</dd></dl>
+            <dl class="tool-facts"><dt>For</dt><dd>Deciding which EAs and settings deserve a forward test</dd><dt>Needs</dt><dd>Windows with MetaTrader 5 installed</dd><dt>Used on</dt><dd>EA 007 and EA 009: both KEEP. In the Tower&#8217;s stricter full run EA 009 came out REJECT (<a href="evidence.html#record-31">record #31</a>).</dd><dt>Limits</dt><dd>Built on backtests, so it shares their limits. A KEEP is a reason to forward test, not a promise of live profit.</dd></dl>
             <div class="status"><span class="status-badge">In private use</span><a class="btn" href="index.html?topic=Something%20else#connect">Ask about it</a></div>
           </div>
         </article>
 
+        <article class="tool is-new" id="tower" data-status="private">
+          <span class="platform">Windows app, no setup needed · v1.0.3</span>
+          <h3>YV Orbit Tower Autopilot</h3>
+          <p>One EA in, one report out. The Tower runs steps 02 to 07 of the <a href="factory.html">Tools Factory</a> line by itself and always finishes the full run, so a failed gate never hides the rest of the evidence.</p>
+          <a class="tool-shot" href="assets/tools/yv-tower-report.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/tools/yv-tower-report.jpg" alt="Page 1 of a YV Orbit Tower report with the verdict, score, gates and equity curve"><span class="sr-only"> (opens full-size image)</span></a>
+          <ul>
+            <li>Code safety and compile check, automatic repair of known code faults</li>
+            <li>12 months of real ticks on M1, M3, M5, M15, M30 and H1</li>
+            <li>3 years of input combinations, chosen on the first half and checked on the unseen half</li>
+            <li>Monte Carlo, walk-forward and sensitivity on the shortlisted sets</li>
+            <li>Watermarked, locked PDF report with a report ID and verification code</li>
+          </ul>
+          <div class="demo">
+            <div class="demo-label">Four gates, then the keep line</div>
+            <div class="verdicts"><span class="v-ok">Keep</span><span class="v-mid">Review</span><span class="v-bad">Reject</span><span class="v-mid">Error</span></div>
+            <dl class="tool-facts"><dt>For</dt><dd>Testing one EA end to end without running each tool by hand</dd><dt>Needs</dt><dd>Windows with MetaTrader 5; a full run takes about 30 minutes plus 1 to 3 hours</dd><dt>Used on</dt><dd>7 runs, 17 to 27 Nov 2026: 1 REVIEW, 5 REJECT, 1 ERROR. Every report is in the <a href="evidence.html">report library</a> (records #29 to #35).</dd><dt>Limits</dt><dd>Built on MT5 backtests, so it shares their limits. A KEEP is a reason to forward test, not a promise of live profit.</dd></dl>
+            <div class="status"><span class="status-badge">In private use</span><a class="btn" href="index.html#connect">Ask about it</a></div>
+          </div>
+        </article>
+
+
         <article class="tool is-new" id="compile-check" data-status="private">
-          <span class="platform">Windows app, no setup needed · v1.2.4</span>
+          <span class="platform">Windows app, no setup needed · v2.0.0</span>
           <h3>YV Orbit Compile Check</h3>
           <p>Compiles every EA in the library with MetaEditor, sorts them into clean and broken, then gives each one a short smoke backtest to see if it trades at all.</p>
           <a class="tool-shot" href="assets/tools/yv-compile-check.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/tools/yv-compile-check.jpg" width="1366" height="728" alt="YV Orbit Compile Check screen after a full smoke test: 524 tested, 340 runs, 180 no trades, 1 broken, 3 errors"><span class="sr-only"> (opens full-size image)</span></a>
           <ul>
             <li>Compiled 416 EAs on 10 Nov 2026: 360 clean, 54 with warnings only, 2 with errors</li>
+            <li>v2.0.0 on 17 Nov 2026, with the code check on: 414 checked, 331 clean, 48 with warnings, 35 code faults (no exit, reversed arrays, missing indicator and others) sent to Broken Code</li>
             <li>Smoke test: last 1 to 6 months, the EA's own symbol and timeframe, default inputs</li>
             <li>524 smoke runs (EAs with no fixed symbol run on both gold and bitcoin): 340 traded, 180 took no trades</li>
             <li>Catches log floods, missing symbols and runs that produce no report</li>
@@ -319,6 +341,82 @@
           </div>
         </article>
 
+      </div>
+    </div>
+  </section>
+  <section class="block" id="indian-market" style="padding-top:0">
+    <div class="wrap">
+      <div class="block-head">
+        <p class="kicker">Indian market · NSE and MCX</p>
+        <h2 class="display">Tools for Indian market research</h2>
+        <p class="lede">Data and research tools built for NIFTY, BANK NIFTY and MCX futures, using the Fyers API. They are listed here as information only. YV Orbit is not registered with SEBI, so no Indian market test results, signals or recommendations are published on this site.</p>
+      </div>
+      <div class="tools tools-in">
+        <article class="tool" id="data-vault">
+          <span class="platform">Windows app, no setup needed</span>
+          <h3>YV Data Vault</h3>
+          <p>Downloads five years of NSE index data once, so every backtest runs on the same aligned history.</p>
+          <ul>
+            <li>NIFTY and BANK NIFTY: spot, futures and options</li>
+            <li>Option strikes around the money, with open interest and Greeks</li>
+            <li>India VIX on the same timeline</li>
+            <li>Fills gaps and continues an interrupted download</li>
+          </ul>
+          <div class="demo"><dl class="tool-facts"><dt>Needs</dt><dd>Windows; a Fyers API account with historical data access</dd><dt>Limits</dt><dd>Only as complete as the data the broker serves.</dd></dl>
+          <div class="status"><span class="status-badge">In private use</span></div></div>
+        </article>
+
+        <article class="tool" id="strategy-lab">
+          <span class="platform">Windows app, no setup needed</span>
+          <h3>YV Strategy Lab</h3>
+          <p>Backtests rule-based index and option strategies on the Data Vault history. New strategies are added to one strategy list instead of a new tool each time.</p>
+          <ul>
+            <li>Option backtests at the money, one strike in and one strike out of the money</li>
+            <li>Each strategy keeps its written rules in its own folder</li>
+            <li>Combination presets to compare settings side by side</li>
+          </ul>
+          <div class="demo"><dl class="tool-facts"><dt>Needs</dt><dd>Windows; YV Data Vault data</dd><dt>Limits</dt><dd>Research only. Results are not published here.</dd></dl>
+          <div class="status"><span class="status-badge">In private use</span></div></div>
+        </article>
+
+        <article class="tool" id="mcx-data-vault">
+          <span class="platform">Windows app, no setup needed</span>
+          <h3>YV MCX Data Vault</h3>
+          <p>Downloads MCX futures history for commodity strategy research.</p>
+          <ul>
+            <li>CRUDEOIL, GOLD and SILVER futures, from November 2021</li>
+            <li>Futures only: these contracts carry the volume needed for reliable data</li>
+          </ul>
+          <div class="demo"><dl class="tool-facts"><dt>Needs</dt><dd>Windows; a Fyers API account</dd><dt>Limits</dt><dd>Futures only, no options.</dd></dl>
+          <div class="status"><span class="status-badge">In private use</span></div></div>
+        </article>
+
+        <article class="tool" id="straddle-tracker">
+          <span class="platform">Windows app, no setup needed · v1.1.0</span>
+          <h3>YV Straddle Tracker</h3>
+          <p>A live dashboard for NSE F&amp;O stocks and indices: the spot price next to the call and put one strike above the money, with Greeks.</p>
+          <ul>
+            <li>NIFTY, BANK NIFTY, FINNIFTY and F&amp;O stocks, monthly expiry</li>
+            <li>Greeks calculated in the app</li>
+            <li>Refreshes within the broker&#8217;s daily API limit and shows the count</li>
+          </ul>
+          <div class="demo"><dl class="tool-facts"><dt>Needs</dt><dd>Windows; a Fyers API account</dd><dt>Limits</dt><dd>A data view, not a signal.</dd></dl>
+          <div class="status"><span class="status-badge">In private use</span></div></div>
+        </article>
+
+        <article class="tool" id="options-engine">
+          <span class="platform">Windows app, no setup needed · Phase 1</span>
+          <h3>YV Options Engine</h3>
+          <p>A desktop app for Indian index options, built phase by phase. Phase 1 connects to the broker and shows the live option chain; it places no orders.</p>
+          <ul>
+            <li>Live option chain: spot, ATM strike, call and put prices, open interest and change, PCR and VIX</li>
+            <li>Encrypted credentials and a daily broker login</li>
+            <li>Fyers first; Angel One, Kotak Neo and Zerodha planned</li>
+            <li>Next phases: paper trading with risk limits and a kill switch</li>
+          </ul>
+          <div class="demo"><dl class="tool-facts"><dt>Needs</dt><dd>Windows; a supported broker API account</dd><dt>Limits</dt><dd>Data only today. No live orders.</dd></dl>
+          <div class="status"><span class="status-badge">In development</span></div></div>
+        </article>
       </div>
     </div>
   </section>
