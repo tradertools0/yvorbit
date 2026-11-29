@@ -567,3 +567,24 @@ h2.display{font-size:clamp(26px,3.4vw,44px);line-height:1.15}
 .hero-stats{background:rgba(21,57,42,.55)}
 .fx-hero h1{font:500 clamp(34px,5vw,64px)/1.08 "Orbitron",var(--display);letter-spacing:.02em;margin:0 0 22px;color:var(--ink)}
 .fx-hero h1 em{font-family:"Orbitron",var(--body);font-style:normal;color:#F6F3EC;text-shadow:0 0 18px rgba(120,180,140,.75),0 0 2px rgba(143,188,153,.9)}
+
+/* ---------- carousel (tools.html + evidence.html, added by carousel.js) ---------- */
+.tool[hidden]{display:none}
+.is-carousel{--per:2;--gap:20px;display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:calc((100% - var(--gap) * (var(--per) - 1)) / var(--per));gap:var(--gap);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 24px!important}
+.is-carousel::-webkit-scrollbar{display:none}
+.is-carousel > *{scroll-snap-align:start;min-width:0}
+.is-carousel .reveal{opacity:1!important;transform:none!important}
+.is-carousel:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:20px}
+[data-gallery].is-carousel{--per:3}
+.car-ctrl{display:flex;align-items:center;gap:16px;margin:8px 0 18px}
+.car-ctrl.is-static{display:none}
+.car-btn{width:46px;height:46px;flex:none;border-radius:999px;border:1px solid var(--line-strong,var(--line));background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .25s,opacity .25s}
+.car-btn.fill{background:var(--accent);border-color:var(--accent);color:var(--accent-ink,#0E2E21)}
+.car-btn:hover{border-color:var(--accent)}
+.car-btn:disabled{opacity:.35;cursor:default}
+.car-mid{flex:1;display:flex;align-items:center;gap:14px;min-width:0}
+.car-bar{flex:1;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.car-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .35s var(--ease)}
+.car-count{font:500 13px var(--mono);color:var(--muted);white-space:nowrap}
+@media (max-width:960px){.is-carousel{--per:1}[data-gallery].is-carousel{--per:2}}
+@media (max-width:640px){[data-gallery].is-carousel{--per:1}.is-carousel{grid-auto-columns:88%}.car-btn{width:42px;height:42px}}

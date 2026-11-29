@@ -21,7 +21,7 @@ window.YV_CONFIG = {
   youtube: "",
 
   // X (Twitter) profile ka poora link
-  x: "https://x.com/krunalchav777",
+  x: "https://x.com/yvorbit000",
 
   // LinkedIn profile ya page ka poora link
   linkedin: "https://www.linkedin.com/company/yvorbit/",

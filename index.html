@@ -52,28 +52,14 @@ a:hover{color:var(--text)}
 .nav a[aria-current="true"]{color:var(--text);border-bottom-color:var(--accent)}
 .top .pill{font-family:var(--mono);font-size:12px;letter-spacing:1px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);white-space:nowrap}
 
-/* deck */
+/* sections (normal scrolling page) */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .deck{position:relative}
-.slide{padding:calc(var(--head) + 40px) clamp(20px,6vw,88px) 48px;min-height:100vh;display:flex;align-items:center}
+.slide{padding:clamp(64px,10vh,104px) clamp(20px,6vw,88px);scroll-margin-top:var(--head);border-top:1px solid var(--line)}
 .slide > .wrap{width:100%;max-width:1220px;margin:0 auto}
-html.js .deck{position:fixed;inset:var(--head) 0 var(--foot) 0;overflow:hidden}
-html.js .slide{position:absolute;inset:0;min-height:0;padding:clamp(20px,4vh,40px) clamp(20px,5vw,72px);overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
-html.js .slide.is-active{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease,visibility 0s}
-html.js .slide.is-left{transform:translateX(-40px)}
-html.js .slide > .wrap{margin:auto}
-@media (prefers-reduced-motion:reduce){html.js .slide,html.js .slide.is-active{transition:none;transform:none}}
-
-/* footer controls */
-.ctrl{display:none}
-html.js .ctrl{position:fixed;inset:auto 0 0 0;height:var(--foot);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,56px);border-top:1px solid var(--line);background:var(--bg);z-index:20}
-.round{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);display:grid;place-items:center;cursor:pointer}
-.round.fill{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.round:hover{border-color:var(--accent)}
-.dots{display:flex;align-items:center;gap:8px}
-.dots button{width:10px;height:10px;padding:0;border:0;border-radius:999px;background:var(--line);cursor:pointer;transition:width .25s,background .25s}
-.dots button[aria-current="true"]{width:28px;background:var(--accent)}
-.mid{display:flex;align-items:center}
-.count{margin-left:14px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+#home{min-height:100vh;display:flex;align-items:center;padding-top:calc(var(--head) + 40px);border-top:0}
+.ledger{max-height:420px}
 
 /* type */
 .eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin:0 0 12px}
@@ -143,7 +129,7 @@ td .sub{font-size:12px;color:var(--muted);margin-left:6px}
 .gate .n{font-family:var(--mono);font-size:24px;color:var(--accent)}
 .gate p{margin:6px 0 0;color:var(--muted);font-size:14px}
 
-.ledger{max-height:30vh;overflow:auto}
+.ledger{max-height:420px;overflow:auto}
 .ledger thead th{position:sticky;top:0;background:var(--surf)}
 .note{margin-top:20px;padding:14px 16px;border:1px dashed var(--line);border-radius:12px;font-size:14px;color:var(--muted)}
 .risk{font-size:12px;color:var(--muted);line-height:1.6}
@@ -161,10 +147,8 @@ td .sub{font-size:12px;color:var(--muted);margin-left:6px}
   .brand span{display:none}
   .g3,.g2,.g4,.pipe,.gates{grid-template-columns:1fr}
   .step.tower{grid-column:auto}
-  .dots{display:none}
 }
 </style>
-<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#home">Skip to content</a>
@@ -238,7 +222,7 @@ td .sub{font-size:12px;color:var(--muted);margin-left:6px}
       <a href="evidence.html">Browse all <span data-n-images>35</span> report images →</a>
       <a href="risk.html">Read the full risk disclosure</a>
     </div>
-    <p class="small" style="margin-top:10px">Tower runs show the best timeframe on 12 months of real ticks; their verdict is in the Tower slide. Nothing has been independently audited.</p>
+    <p class="small" style="margin-top:10px">Tower runs show the best timeframe on 12 months of real ticks; their verdict is in the Tower section. Nothing has been independently audited.</p>
   </div>
 </section>
 
@@ -384,12 +368,6 @@ td .sub{font-size:12px;color:var(--muted);margin-left:6px}
 
 </main>
 
-<div class="ctrl" aria-label="Slide controls">
-  <button class="round" id="prev" type="button" aria-label="Previous slide"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
-  <div class="mid"><div class="dots" id="dots"></div><span class="count" id="count" aria-live="polite"></span></div>
-  <button class="round fill" id="next" type="button" aria-label="Next slide"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
-</div>
-
 <script src="assets/config.js"></script>
 <script src="assets/records.js"></script>
 <script>
@@ -425,91 +403,17 @@ td .sub{font-size:12px;color:var(--muted);margin-left:6px}
     if (html) box.innerHTML = html;
   }
 
-  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  // nav highlight while scrolling (normal page, no slides)
+  var secs = Array.prototype.slice.call(document.querySelectorAll('.slide'));
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
-  var dotsBox = document.getElementById('dots');
-  var count = document.getElementById('count');
-  var cur = -1;
-
-  slides.forEach(function(s, i){
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.setAttribute('aria-label', 'Go to ' + s.getAttribute('aria-label'));
-    b.addEventListener('click', function(){ go(i); });
-    dotsBox.appendChild(b);
-  });
-  var dots = Array.prototype.slice.call(dotsBox.children);
-
-  function pad(n){ return (n < 10 ? '0' : '') + n; }
-
-  function go(i, fromHash){
-    if (i < 0 || i >= slides.length || i === cur) return;
-    slides.forEach(function(s, k){
-      s.classList.toggle('is-active', k === i);
-      s.classList.toggle('is-left', k < i);
-      s.setAttribute('aria-hidden', k === i ? 'false' : 'true');
-      if (k === i) s.removeAttribute('inert'); else s.setAttribute('inert', '');
-    });
-    var id = slides[i].id;
-    navLinks.forEach(function(a){ a.setAttribute('aria-current', a.getAttribute('href') === '#' + id ? 'true' : 'false'); });
-    dots.forEach(function(d, k){ d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
-    count.textContent = pad(i + 1) + ' / ' + pad(slides.length);
-    slides[i].scrollTop = 0;
-    cur = i;
-    if (!fromHash && location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+  function mark(id){ navLinks.forEach(function(a){ a.setAttribute('aria-current', a.getAttribute('href') === '#' + id ? 'true' : 'false'); }); }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(en){
+      en.forEach(function(e){ if (e.isIntersecting) mark(e.target.id); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    secs.forEach(function(s){ io.observe(s); });
   }
-  function byId(id){ for (var k = 0; k < slides.length; k++) if (slides[k].id === id) return k; return -1; }
-
-  document.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest('a[href^="#"]');
-    if (!a) return;
-    var k = byId(a.getAttribute('href').slice(1));
-    if (k > -1) { e.preventDefault(); go(k); slides[k].focus({preventScroll:true}); }
-  });
-  document.getElementById('prev').addEventListener('click', function(){ go(Math.max(0, cur - 1)); });
-  document.getElementById('next').addEventListener('click', function(){ go(cur + 1 < slides.length ? cur + 1 : 0); });
-
-  document.addEventListener('keydown', function(e){
-    var t = e.target.tagName;
-    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
-    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(Math.min(slides.length - 1, cur + 1)); }
-    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(Math.max(0, cur - 1)); }
-    else if (e.key === 'Home') { go(0); } else if (e.key === 'End') { go(slides.length - 1); }
-  });
-
-  // wheel: change slide only when the current slide is at its top / bottom edge
-  var lock = false;
-  document.getElementById('deck').addEventListener('wheel', function(e){
-    if (lock || Math.abs(e.deltaY) < 30) return;
-    var inner = e.target.closest && e.target.closest('.tbl');
-    if (inner && inner.scrollHeight > inner.clientHeight + 2) {
-      var innerTop = inner.scrollTop <= 0, innerBottom = inner.scrollTop + inner.clientHeight >= inner.scrollHeight - 2;
-      if ((e.deltaY > 0 && !innerBottom) || (e.deltaY < 0 && !innerTop)) return;
-    }
-    var s = slides[cur];
-    var atBottom = s.scrollTop + s.clientHeight >= s.scrollHeight - 2;
-    var atTop = s.scrollTop <= 0;
-    if (e.deltaY > 0 && atBottom && cur < slides.length - 1) { go(cur + 1); }
-    else if (e.deltaY < 0 && atTop && cur > 0) { go(cur - 1); }
-    else return;
-    lock = true; setTimeout(function(){ lock = false; }, 800);
-  }, {passive:true});
-
-  // swipe
-  var sx = 0, sy = 0;
-  document.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
-  document.addEventListener('touchend', function(e){
-    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-      if (e.target.closest && e.target.closest('.tbl')) return; // let wide tables scroll
-      go(dx < 0 ? Math.min(slides.length - 1, cur + 1) : Math.max(0, cur - 1));
-    }
-  }, {passive:true});
-
-  slides.forEach(function(s){ s.setAttribute('tabindex', '-1'); });
-  window.addEventListener('hashchange', function(){ var k = byId(location.hash.slice(1)); if (k > -1) go(k, true); });
-  var start = byId(location.hash.slice(1));
-  go(start > -1 ? start : 0, true);
+  mark(location.hash ? location.hash.slice(1) : 'home');
 })();
 </script>
 </body>
