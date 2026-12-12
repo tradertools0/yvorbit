@@ -270,10 +270,10 @@
       }).join("<br>");
       var ids = group.map(function (q) { return "#" + q.id; }).join(", ");
       var flag = group.some(flagged) ? '<em class="flag">Data note</em>' : "";
-      var thumb = "assets/evidence/thumbs/" + r.img;
+      var thumb = "assets/evidence/thumbs/" + r.img.replace(/\.jpg$/, ".webp");
       return '<button class="shot" type="button" data-id="' + r.id + '">' +
         '<img loading="lazy" decoding="async" width="480" height="480" src="' + thumb + '" alt="Report image: ' + esc(title) + ", " + esc(r.symbol + (r.tf !== "—" ? " " + r.tf : "")) + '"' +
-        ' onerror="this.onerror=null;this.src=\'assets/evidence/' + r.img + '\'">' +
+        ' onerror="this.onerror=null;this.src=\'assets/evidence/thumbs/' + r.img + '\'">' +
         '<div class="cap"><span class="kind ' + r.kind + '">' + kindLab(r) + '</span> <span class="rid">Record ' + ids + "</span>" + flag +
         "<strong>" + esc(title) + '</strong><span class="meta">' + esc(r.symbol + (r.tf !== "—" ? " " + r.tf : "")) + " · " + esc(r.period || "Period not shown") +
         '</span><span class="src">' + sourceLabel(r.source) + '</span><span class="result">' + res + "</span></div></button>";
@@ -283,6 +283,7 @@
 
   /* ---------- report viewer ---------- */
   var lb = $(".lightbox"), lastFocus = null, onIndex = !!tbody;
+  var WEBP = /^evidence-(0[1-9]|1[0-8]|25|29|3[0-5])\.jpg$/; /* YV Orbit-styled images also served as WebP */
   var REDRAWN = /^evidence-(0[1-9]|1[0-5]|1[78])\.jpg$/; /* images redrawn in YV Orbit style; originals in assets/evidence/original/ */
   function row(label, value, help) {
     var missing = value === null || value === undefined || value === "";
@@ -292,11 +293,12 @@
     var r = byId(id);
     if (!r || !lb) return;
     if (!lb.classList.contains("open")) lastFocus = document.activeElement;
-    var src = "assets/evidence/" + r.img;
+    var jpg = "assets/evidence/" + r.img;
+    var src = WEBP.test(r.img) ? jpg.replace(/\.jpg$/, ".webp") : jpg; /* raw MT5 screenshots stay as captured (JPG) */
     var img = $("img", lb), fig = $("figure", lb);
     fig.classList.add("loading"); fig.classList.remove("failed");
     img.onload = function () { fig.classList.remove("loading"); };
-    img.onerror = function () { fig.classList.remove("loading"); fig.classList.add("failed"); };
+    img.onerror = function () { if (img.src.slice(-5) === ".webp") { img.src = jpg; return; } fig.classList.remove("loading"); fig.classList.add("failed"); };
     img.alt = "Report image for record " + r.id + ": " + r.name + ", " + r.symbol + (r.tf !== "—" ? " " + r.tf : "");
     img.src = src;
     var a = arithmetic(r);

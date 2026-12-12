@@ -22,6 +22,7 @@ YV Orbit is not a broker, does not manage anyone's money, is not a regulated fin
 ## Policies
 
 - [Risk disclosure](https://www.yvorbit.com/risk.html): risks of trading leveraged products such as forex, CFDs, metals and crypto
+- [Terms of use](https://www.yvorbit.com/terms.html)
 - [Privacy](https://www.yvorbit.com/privacy.html)
 
 ## Optional

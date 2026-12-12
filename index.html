@@ -154,6 +154,18 @@ td .sub{font-size:12px;color:var(--muted);margin-left:6px}
 .brand .logo-lockup{display:block;height:34px;width:auto}
 @media (max-width:420px){.brand .logo-lockup{height:28px}}
 .nav a.nav-cta:hover,.nav a.nav-cta[aria-current="true"]{box-shadow:0 0 0 2px #00C2D1}
+/* mobile menu (matches the Menu button on the other pages) */
+.menu-btn{display:none;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:rgba(29,57,66,.85);color:var(--text);font:500 15px var(--body,Inter),sans-serif;cursor:pointer}
+.menu-btn .i-close{display:none}
+@media (max-width:760px){
+  .menu-btn{display:inline-flex}
+  .top .nav{display:none;position:fixed;top:var(--head);left:0;right:0;flex-direction:column;gap:0;padding:8px clamp(16px,4vw,56px) 16px;background:rgba(12,34,42,.98);border-bottom:1px solid var(--line);overflow:visible;max-height:calc(100vh - var(--head));overflow-y:auto}
+  .top.open .nav{display:flex}
+  .top.open .menu-btn .i-open{display:none}.top.open .menu-btn .i-close{display:inline}
+  .top .nav a{min-height:48px;border-bottom:1px solid var(--line);font-size:16px}
+  .top .nav a[aria-current="true"]{border-bottom-color:var(--line);color:var(--accent)}
+  .top .nav a.nav-cta{width:44px;height:44px;min-height:44px;margin:12px 0 0;border-bottom:0;align-self:flex-start}
+}
 </style>
 </head>
 <body>
@@ -163,7 +175,8 @@ td .sub{font-size:12px;color:var(--muted);margin-left:6px}
   <a class="brand" href="#home" aria-label="YV Orbit home">
     <svg class="logo-lockup" width="159.5" height="34" viewBox="551 172 1670.1 356" role="img" aria-label="YV Orbit"><g fill="#EAF1F2"><path d="M583 172L662 172L768 298L874 172L952 172L798 355L798 450L915 263L983 263L817 528L736 528L736 355Z"/><path d="M551 263L618 263L720 414L720 519Z"/><g transform="translate(477.80 -561.93) scale(1.5)"><path d="M375 571H394L411 599L428 571H447L419 617V645H403V617Z M491 571H509L529.5 615.8L550 571H568L535.5 645H523.5Z M708 569A40 39 0 1 0 708.001 569Z M708 584A23.5 24 0 1 1 707.999 584Z M801 571H836.5A25.5 24 0 0 1 836.5 619H817V645H801Z M817 585V606H836.5A10.5 10.5 0 0 0 836.5 585Z M828 617H846L864 645H846Z M918 571H950A26 18.25 0 0 1 950 607.5H954A24 18.75 0 0 1 954 645H918Z M934 585V601H950A8 8 0 0 0 950 585Z M934 614V632H952A9 9 0 0 0 952 614Z M1032 571H1048V645H1032Z M1101 571H1162V585H1139V645H1123V585H1101Z"/></g></g><path fill="#00C2D1" d="M707 172L829 172L768 251Z"/></svg>
   </a>
-  <nav class="nav" aria-label="Sections">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sections-nav"><svg class="i-open" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="i-close" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Menu</button>
+  <nav class="nav" id="sections-nav" aria-label="Sections">
     <a href="#home">Home</a>
     <a href="#results">Results</a>
     <a href="#tower">Tower runs</a>
@@ -357,6 +370,7 @@ td .sub{font-size:12px;color:var(--muted);margin-left:6px}
         <a href="tools.html">Tools</a>
         <a href="factory.html">Tools Factory</a>
         <a href="risk.html">Risk disclosure</a>
+        <a href="terms.html">Terms</a>
         <a href="privacy.html">Privacy</a>
       </div>
     </div>
@@ -421,5 +435,13 @@ td .sub{font-size:12px;color:var(--muted);margin-left:6px}
   mark(location.hash ? location.hash.slice(1) : 'home');
 })();
 </script>
+<script>
+(function(){var top=document.querySelector('.top'),b=top&&top.querySelector('.menu-btn');if(!b)return;
+function set(o){top.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}
+b.addEventListener('click',function(){set(!top.classList.contains('open'));});
+top.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

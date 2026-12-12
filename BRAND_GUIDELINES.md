@@ -62,7 +62,7 @@ These are tints of the core palette, used only where the six core colours can't 
 | Input field | `#16323B` |
 | Hairline border | `#2C4C56` or Steel Slate at 38% alpha |
 | Muted body text on dark | `#A9BBC1` |
-| Faint text on dark (Steel Slate is too low-contrast for small text) | `#8396A0` |
+| Faint text on dark (Steel Slate is too low-contrast for small text) | `#93A6AF` |
 | Accent hover | `#7FE3EB` |
 
 ## 5. Functional state colours
