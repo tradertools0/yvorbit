@@ -6,7 +6,7 @@
 <title>YV Orbit | MT5 Expert Advisors &amp; Trading Research</title>
 <meta name="description" content="YV Orbit builds MetaTrader 5 Expert Advisors and the tools to test them. Every test goes on the record, including losses. Tested. Not promised.">
 <meta name="author" content="Krunal Chavda, YV Orbit">
-<meta name="theme-color" content="#0E2E21">
+<meta name="theme-color" content="#102A32">
 <link rel="canonical" href="https://www.yvorbit.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.yvorbit.com/">
@@ -24,9 +24,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{
-  --bg:#0E2E21; --bg2:#0B261B; --surf:#15392A; --surf2:#1A4232; --line:#2A5241;
-  --text:#F4F1EA; --muted:#B8C9BE; --accent:#8FBC99; --on-accent:#0E2E21;
-  --pos:#8FBC99; --neg:#EE9A8E; --warn:#E9C98B;
+  --bg:#102A32; --bg2:#0C222A; --surf:#1D3942; --surf2:#234550; --line:#2C4C56;
+  --text:#EAF1F2; --muted:#A9BBC1; --accent:#00C2D1; --on-accent:#102A32;
+  --pos:#9BD3A9; --neg:#EE9A8E; --warn:#E9C98B;
   --head:72px; --foot:68px;
   --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   --display:Sora,Inter,system-ui,sans-serif;
@@ -42,7 +42,7 @@ a:hover{color:var(--text)}
 .skip:focus{left:12px}
 
 /* header */
-.top{position:fixed;inset:0 0 auto 0;height:var(--head);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(16px,4vw,56px);background:rgba(14,46,33,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:20}
+.top{position:fixed;inset:0 0 auto 0;height:var(--head);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(16px,4vw,56px);background:rgba(16,42,50,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:20}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
 .brand span{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:6px}
 .nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
@@ -78,7 +78,7 @@ em.hl{font-style:normal;color:var(--accent)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);color:var(--text);background:transparent;cursor:pointer}
 .btn:hover{border-color:var(--accent);color:var(--text)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.btn.primary:hover{background:#A6CDAE;color:var(--on-accent)}
+.btn.primary:hover{background:#7FE3EB;color:var(--on-accent)}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
@@ -148,9 +148,12 @@ td .sub{font-size:12px;color:var(--muted);margin-left:6px}
   .g3,.g2,.g4,.pipe,.gates{grid-template-columns:1fr}
   .step.tower{grid-column:auto}
 }
-.nav a.nav-cta{flex:none;width:40px;height:40px;min-height:40px;padding:0;margin:2px 0 2px 8px;border:0;border-radius:50%;background:#000;color:#fff;justify-content:center;align-self:center}
-.nav a.nav-cta:hover,.nav a.nav-cta[aria-current="true"]{background:#1c1c1c;color:#fff;box-shadow:0 0 0 2px rgba(143,188,153,.55)}
+.nav a.nav-cta{flex:none;width:40px;height:40px;min-height:40px;padding:0;margin:2px 0 2px 8px;border:0;border-radius:50%;background:#000;color:#EAF1F2;justify-content:center;align-self:center}
+.nav a.nav-cta:hover,.nav a.nav-cta[aria-current="true"]{background:#12161A;color:#EAF1F2;box-shadow:0 0 0 2px rgba(0,194,209,.55)}
 .nav a.nav-cta .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.brand .logo-lockup{display:block;height:34px;width:auto}
+@media (max-width:420px){.brand .logo-lockup{height:28px}}
+.nav a.nav-cta:hover,.nav a.nav-cta[aria-current="true"]{box-shadow:0 0 0 2px #00C2D1}
 </style>
 </head>
 <body>
@@ -158,8 +161,7 @@ td .sub{font-size:12px;color:var(--muted);margin-left:6px}
 
 <header class="top">
   <a class="brand" href="#home" aria-label="YV Orbit home">
-    <svg width="26" height="29" viewBox="32 24 136 152" aria-hidden="true"><path d="M32 24H69.3L100 75.2L130.7 24H168L100 137.3Z" fill="#F4F1EA"/><path d="M84 126.7L100 153.3L116 126.7V176H84Z" fill="#F4F1EA"/></svg>
-    <span>ORBIT</span>
+    <svg class="logo-lockup" width="159.5" height="34" viewBox="551 172 1670.1 356" role="img" aria-label="YV Orbit"><g fill="#EAF1F2"><path d="M583 172L662 172L768 298L874 172L952 172L798 355L798 450L915 263L983 263L817 528L736 528L736 355Z"/><path d="M551 263L618 263L720 414L720 519Z"/><g transform="translate(477.80 -561.93) scale(1.5)"><path d="M375 571H394L411 599L428 571H447L419 617V645H403V617Z M491 571H509L529.5 615.8L550 571H568L535.5 645H523.5Z M708 569A40 39 0 1 0 708.001 569Z M708 584A23.5 24 0 1 1 707.999 584Z M801 571H836.5A25.5 24 0 0 1 836.5 619H817V645H801Z M817 585V606H836.5A10.5 10.5 0 0 0 836.5 585Z M828 617H846L864 645H846Z M918 571H950A26 18.25 0 0 1 950 607.5H954A24 18.75 0 0 1 954 645H918Z M934 585V601H950A8 8 0 0 0 950 585Z M934 614V632H952A9 9 0 0 0 952 614Z M1032 571H1048V645H1032Z M1101 571H1162V585H1139V645H1123V585H1101Z"/></g></g><path fill="#00C2D1" d="M707 172L829 172L768 251Z"/></svg>
   </a>
   <nav class="nav" aria-label="Sections">
     <a href="#home">Home</a>
@@ -169,7 +171,7 @@ td .sub{font-size:12px;color:var(--muted);margin-left:6px}
     <a href="#ea">MQL5</a>
     <a href="#tools">Tools</a>
     <a href="#method">Method</a>
-    <a class="nav-cta" href="#connect" title="Connect"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.9-.9L3 20.5l1.5-4.6A8.4 8.4 0 1 1 21 11.5z"/><path d="M12 8v7M8.5 11.5h7"/></svg><span class="sr">Connect</span></a>
+    <a class="nav-cta" href="#connect" title="Connect"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg><span class="sr">Connect</span></a>
   </nav>
   <span class="pill">TESTED. NOT PROMISED.</span>
 </header>
@@ -195,11 +197,11 @@ td .sub{font-size:12px;color:var(--muted);margin-left:6px}
       </div>
     </div>
     <svg class="orbit" viewBox="0 0 400 420" role="img" aria-label="Every test in orbit: distance from the centre is profit factor. Inside the dashed ring lost money, outside made money.">
-      <g class="ring"><circle cx="200" cy="200" r="180" fill="none" stroke="#2A5241"/><circle cx="380" cy="200" r="6" fill="#8FBC99"/><circle cx="68" cy="320" r="5" fill="#8FBC99"/><circle cx="260" cy="30" r="5" fill="#8FBC99"/></g>
-      <circle cx="200" cy="200" r="128" fill="none" stroke="#8FBC99" stroke-width="1.5" stroke-dasharray="6 7"/>
-      <g class="ring r2"><circle cx="200" cy="200" r="76" fill="none" stroke="#2A5241"/><circle cx="276" cy="200" r="5" fill="#EE9A8E"/><circle cx="146" cy="146" r="5" fill="#EE9A8E"/><circle cx="170" cy="268" r="4" fill="#EE9A8E"/></g>
-      <g transform="translate(176 174) scale(0.36)"><path d="M32 24H69.3L100 75.2L130.7 24H168L100 137.3Z" fill="#F4F1EA"/><path d="M84 126.7L100 153.3L116 126.7V176H84Z" fill="#F4F1EA"/></g>
-      <text x="200" y="412" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#B8C9BE">dashed ring = PF 1.00 · inside lost · outside made</text>
+      <g class="ring"><circle cx="200" cy="200" r="180" fill="none" stroke="#2C4C56"/><circle cx="380" cy="200" r="6" fill="#00C2D1"/><circle cx="68" cy="320" r="5" fill="#00C2D1"/><circle cx="260" cy="30" r="5" fill="#00C2D1"/></g>
+      <circle cx="200" cy="200" r="128" fill="none" stroke="#00C2D1" stroke-width="1.5" stroke-dasharray="6 7"/>
+      <g class="ring r2"><circle cx="200" cy="200" r="76" fill="none" stroke="#2C4C56"/><circle cx="276" cy="200" r="5" fill="#EE9A8E"/><circle cx="146" cy="146" r="5" fill="#EE9A8E"/><circle cx="170" cy="268" r="4" fill="#EE9A8E"/></g>
+      <g transform="translate(100.57 154.63) scale(0.1296)"><g fill="#EAF1F2"><path d="M583 172L662 172L768 298L874 172L952 172L798 355L798 450L915 263L983 263L817 528L736 528L736 355Z"/><path d="M551 263L618 263L720 414L720 519Z"/></g><path fill="#00C2D1" d="M707 172L829 172L768 251Z"/></g>
+      <text x="200" y="412" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#A9BBC1">dashed ring = PF 1.00 · inside lost · outside made</text>
     </svg>
   </div>
 </section>
@@ -360,8 +362,8 @@ td .sub{font-size:12px;color:var(--muted);margin-left:6px}
     </div>
     <div class="card">
       <div style="display:flex;align-items:center;gap:14px">
-        <svg width="40" height="45" viewBox="32 24 136 152" aria-hidden="true"><path d="M32 24H69.3L100 75.2L130.7 24H168L100 137.3Z" fill="#F4F1EA"/><path d="M84 126.7L100 153.3L116 126.7V176H84Z" fill="#F4F1EA"/></svg>
-        <div><div style="font-family:var(--display);font-weight:600;letter-spacing:5px">ORBIT</div><div class="small">Tested. Not promised.</div></div>
+        <svg width="54.6" height="45" viewBox="551 172 432 356" aria-hidden="true"><g fill="#EAF1F2"><path d="M583 172L662 172L768 298L874 172L952 172L798 355L798 450L915 263L983 263L817 528L736 528L736 355Z"/><path d="M551 263L618 263L720 414L720 519Z"/></g><path fill="#00C2D1" d="M707 172L829 172L768 251Z"/></svg>
+        <div><svg width="132.1" height="13" viewBox="374.8 569.2 787.4 77.5" role="img" aria-label="YV Orbit" style="display:block;margin:2px 0 6px"><path fill="#EAF1F2" d="M375 571H394L411 599L428 571H447L419 617V645H403V617Z M491 571H509L529.5 615.8L550 571H568L535.5 645H523.5Z M708 569A40 39 0 1 0 708.001 569Z M708 584A23.5 24 0 1 1 707.999 584Z M801 571H836.5A25.5 24 0 0 1 836.5 619H817V645H801Z M817 585V606H836.5A10.5 10.5 0 0 0 836.5 585Z M828 617H846L864 645H846Z M918 571H950A26 18.25 0 0 1 950 607.5H954A24 18.75 0 0 1 954 645H918Z M934 585V601H950A8 8 0 0 0 950 585Z M934 614V632H952A9 9 0 0 0 952 614Z M1032 571H1048V645H1032Z M1101 571H1162V585H1139V645H1123V585H1101Z"/></svg><div class="small">Tested. Not promised.</div></div>
       </div>
       <p class="risk" style="margin-top:18px">Trading leveraged products such as forex, gold and crypto CFDs carries a high risk of loss. Backtests and reports describe past behaviour, are not investment advice and do not promise future results. Test any EA on a demo account first. <a href="risk.html">Full risk disclosure</a>.</p>
       <p class="small" style="margin-top:14px">© 2026 YV Orbit · yvorbit.com</p>

@@ -128,9 +128,9 @@
     });
     var base = 112;
     var cs = window.getComputedStyle(strip);
-    var POS = (cs.getPropertyValue("--pos") || "").trim() || "#8FBC99";
+    var POS = (cs.getPropertyValue("--pos") || "").trim() || "#00C2D1";
     var NEG = (cs.getPropertyValue("--wine-soft") || "").trim() || "#EE9A8E";
-    var HOLLOW = (cs.getPropertyValue("--hollow") || "").trim() || "#37253C";
+    var HOLLOW = (cs.getPropertyValue("--hollow") || "").trim() || "#1D3942";
     var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="group" aria-label="Profit factor of every published test. Dots left of the dashed line lost money. Each dot opens its report.">';
     s += '<line class="axis" x1="' + padL + '" x2="' + (W - padR) + '" y1="' + (base + 14) + '" y2="' + (base + 14) + '"/>';
     (W < 600 ? [0, 0.5, 1, 1.5] : [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5]).forEach(function (t) {

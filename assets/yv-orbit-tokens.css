@@ -1,0 +1,14 @@
+/* YV Orbit design tokens — single source of truth for colour.
+   Import this file in the website and every tool UI; never hard-code these hex values elsewhere. */
+:root {
+  --yv-deep-petrol:    #102A32; /* primary background */
+  --yv-petrol-surface: #1D3942; /* cards, panels, dark app-icon tile */
+  --yv-ion-cyan:       #00C2D1; /* signature triangle, primary accent, focus */
+  --yv-titanium:       #EAF1F2; /* logo, headings, primary text on dark */
+  --yv-steel-slate:    #657780; /* secondary text, borders, muted UI */
+  --yv-cloud-white:    #F4F7F7; /* light surfaces / light theme background */
+
+  --yv-font-heading: "Sora", system-ui, sans-serif;
+  --yv-font-body:    "Inter", system-ui, sans-serif;
+  --yv-font-data:    "IBM Plex Mono", ui-monospace, monospace;
+}
