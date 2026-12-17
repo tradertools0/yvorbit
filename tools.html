@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#102A32">
+<meta name="theme-color" content="#0C1730">
 <meta name="color-scheme" content="dark">
 <script>document.documentElement.className+=" js"</script>
 <title>YV Orbit Tools | MT5 EA Audit, Backtesting and Reverse Engineering</title>
@@ -31,7 +31,7 @@
 
 <header class="site-header">
   <div class="wrap nav">
-    <a class="logo" href="index.html" aria-label="YV Orbit home"><svg class="logo-lockup" width="159.5" height="34" viewBox="551 172 1670.1 356" role="img" aria-label="YV Orbit"><g fill="#EAF1F2"><path d="M583 172L662 172L768 298L874 172L952 172L798 355L798 450L915 263L983 263L817 528L736 528L736 355Z"/><path d="M551 263L618 263L720 414L720 519Z"/><g transform="translate(477.80 -561.93) scale(1.5)"><path d="M375 571H394L411 599L428 571H447L419 617V645H403V617Z M491 571H509L529.5 615.8L550 571H568L535.5 645H523.5Z M708 569A40 39 0 1 0 708.001 569Z M708 584A23.5 24 0 1 1 707.999 584Z M801 571H836.5A25.5 24 0 0 1 836.5 619H817V645H801Z M817 585V606H836.5A10.5 10.5 0 0 0 836.5 585Z M828 617H846L864 645H846Z M918 571H950A26 18.25 0 0 1 950 607.5H954A24 18.75 0 0 1 954 645H918Z M934 585V601H950A8 8 0 0 0 950 585Z M934 614V632H952A9 9 0 0 0 952 614Z M1032 571H1048V645H1032Z M1101 571H1162V585H1139V645H1123V585H1101Z"/></g></g><path fill="#00C2D1" d="M707 172L829 172L768 251Z"/></svg></a>
+    <a class="logo" href="index.html" aria-label="YV Orbit home"><svg class="logo-lockup" width="169.6" height="34" viewBox="-4 -4 798 160" role="img" aria-label="YV Orbit"><g transform="translate(-32 -24)"><path fill="#FFC93C" d="M80.5 24H119.5L100 56.6Z"/><g fill="none" stroke="#E8EEF6" stroke-width="7" stroke-linejoin="miter" stroke-miterlimit="10"><path d="M32 24H69.3L100 75.2L130.7 24H168L100 137.3Z"/><path d="M84 126.7L100 153.3L116 126.7V176H84Z"/></g></g><path fill="#E8EEF6" transform="translate(176 45.8) scale(0.78) translate(-374.8 -569.2)" d="M375 571H394L411 599L428 571H447L419 617V645H403V617Z M491 571H509L529.5 615.8L550 571H568L535.5 645H523.5Z M708 569A40 39 0 1 0 708.001 569Z M708 584A23.5 24 0 1 1 707.999 584Z M801 571H836.5A25.5 24 0 0 1 836.5 619H817V645H801Z M817 585V606H836.5A10.5 10.5 0 0 0 836.5 585Z M828 617H846L864 645H846Z M918 571H950A26 18.25 0 0 1 950 607.5H954A24 18.75 0 0 1 954 645H918Z M934 585V601H950A8 8 0 0 0 950 585Z M934 614V632H952A9 9 0 0 0 952 614Z M1032 571H1048V645H1032Z M1101 571H1162V585H1139V645H1123V585H1101Z"/></svg></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Menu</button>
     <nav class="navlinks" id="main-nav" aria-label="Main">
       <a href="index.html#results">Results</a>
@@ -49,13 +49,13 @@
 
 <style>
 .tool-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
-.tool-tabs button{font:500 14px/1 Inter,sans-serif;padding:10px 16px;border-radius:999px;border:1px solid rgba(234,241,242,.22);background:rgba(29,57,66,.6);color:#EAF1F2;cursor:pointer}
-.tool-tabs button[aria-pressed="true"]{background:#EAF1F2;border-color:#EAF1F2;color:#102A32}
-.tool-tabs button:focus-visible{outline:2px solid #00C2D1;outline-offset:2px}
+.tool-tabs button{font:500 14px/1 Inter,sans-serif;padding:10px 16px;border-radius:999px;border:1px solid rgba(232,238,246,.22);background:rgba(22,36,74,.6);color:#E8EEF6;cursor:pointer}
+.tool-tabs button[aria-pressed="true"]{background:#E8EEF6;border-color:#E8EEF6;color:#0C1730}
+.tool-tabs button:focus-visible{outline:2px solid #FFC93C;outline-offset:2px}
 .tool-tabs .n{font-family:"IBM Plex Mono",monospace;margin-left:6px;opacity:.75}
-.tool.is-new h3::after{content:"New";font:600 11px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-left:10px;padding:4px 8px;border-radius:999px;background:rgba(0,194,209,.18);color:#7FE3EB;border:1px solid rgba(0,194,209,.45);vertical-align:middle}
+.tool.is-new h3::after{content:"New";font:600 11px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-left:10px;padding:4px 8px;border-radius:999px;background:rgba(255,201,60,.18);color:#FFD86B;border:1px solid rgba(255,201,60,.45);vertical-align:middle}
 .tool[hidden]{display:none}
-.tool-group-note{color:#A9BBC1;margin:-12px 0 24px;max-width:70ch}
+.tool-group-note{color:#9DB4D6;margin:-12px 0 24px;max-width:70ch}
 </style>
 
 <main id="top" tabindex="-1">
@@ -400,7 +400,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-row">
-      <a class="logo" href="index.html" aria-label="YV Orbit home"><svg class="logo-lockup" width="159.5" height="34" viewBox="551 172 1670.1 356" role="img" aria-label="YV Orbit"><g fill="#EAF1F2"><path d="M583 172L662 172L768 298L874 172L952 172L798 355L798 450L915 263L983 263L817 528L736 528L736 355Z"/><path d="M551 263L618 263L720 414L720 519Z"/><g transform="translate(477.80 -561.93) scale(1.5)"><path d="M375 571H394L411 599L428 571H447L419 617V645H403V617Z M491 571H509L529.5 615.8L550 571H568L535.5 645H523.5Z M708 569A40 39 0 1 0 708.001 569Z M708 584A23.5 24 0 1 1 707.999 584Z M801 571H836.5A25.5 24 0 0 1 836.5 619H817V645H801Z M817 585V606H836.5A10.5 10.5 0 0 0 836.5 585Z M828 617H846L864 645H846Z M918 571H950A26 18.25 0 0 1 950 607.5H954A24 18.75 0 0 1 954 645H918Z M934 585V601H950A8 8 0 0 0 950 585Z M934 614V632H952A9 9 0 0 0 952 614Z M1032 571H1048V645H1032Z M1101 571H1162V585H1139V645H1123V585H1101Z"/></g></g><path fill="#00C2D1" d="M707 172L829 172L768 251Z"/></svg></a>
+      <a class="logo" href="index.html" aria-label="YV Orbit home"><svg class="logo-lockup" width="169.6" height="34" viewBox="-4 -4 798 160" role="img" aria-label="YV Orbit"><g transform="translate(-32 -24)"><path fill="#FFC93C" d="M80.5 24H119.5L100 56.6Z"/><g fill="none" stroke="#E8EEF6" stroke-width="7" stroke-linejoin="miter" stroke-miterlimit="10"><path d="M32 24H69.3L100 75.2L130.7 24H168L100 137.3Z"/><path d="M84 126.7L100 153.3L116 126.7V176H84Z"/></g></g><path fill="#E8EEF6" transform="translate(176 45.8) scale(0.78) translate(-374.8 -569.2)" d="M375 571H394L411 599L428 571H447L419 617V645H403V617Z M491 571H509L529.5 615.8L550 571H568L535.5 645H523.5Z M708 569A40 39 0 1 0 708.001 569Z M708 584A23.5 24 0 1 1 707.999 584Z M801 571H836.5A25.5 24 0 0 1 836.5 619H817V645H801Z M817 585V606H836.5A10.5 10.5 0 0 0 836.5 585Z M828 617H846L864 645H846Z M918 571H950A26 18.25 0 0 1 950 607.5H954A24 18.75 0 0 1 954 645H918Z M934 585V601H950A8 8 0 0 0 950 585Z M934 614V632H952A9 9 0 0 0 952 614Z M1032 571H1048V645H1032Z M1101 571H1162V585H1139V645H1123V585H1101Z"/></svg></a>
       <span>© <span data-year>2026</span> YV Orbit. yvorbit.com</span>
     </div>
     <ul class="footer-links">

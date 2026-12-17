@@ -6,7 +6,7 @@
 <title>YV Orbit | MT5 Expert Advisors &amp; Trading Research</title>
 <meta name="description" content="YV Orbit builds MetaTrader 5 Expert Advisors and the tools to test them. Every test goes on the record, including losses. Tested. Not promised.">
 <meta name="author" content="Krunal Chavda, YV Orbit">
-<meta name="theme-color" content="#102A32">
+<meta name="theme-color" content="#0C1730">
 <link rel="canonical" href="https://www.yvorbit.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.yvorbit.com/">
@@ -24,9 +24,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{
-  --bg:#102A32; --bg2:#0C222A; --surf:#1D3942; --surf2:#234550; --line:#2C4C56;
-  --text:#EAF1F2; --muted:#A9BBC1; --accent:#00C2D1; --on-accent:#102A32;
-  --pos:#9BD3A9; --neg:#EE9A8E; --warn:#E9C98B;
+  --bg:#0C1730; --bg2:#091226; --surf:#16244A; --surf2:#1D2E5A; --line:#24365F;
+  --text:#E8EEF6; --muted:#9DB4D6; --accent:#FFC93C; --on-accent:#0C1730;
+  --pos:#5BE0A3; --neg:#FF8080; --warn:#F0A35E;
   --head:72px; --foot:68px;
   --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   --display:Sora,Inter,system-ui,sans-serif;
@@ -35,14 +35,14 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:var(--accent)}
-a:hover{color:var(--text)}
+a{color:var(--text);text-decoration-color:rgba(157,180,214,.55);text-underline-offset:3px}
+a:hover{color:var(--accent);text-decoration-color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 .skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--on-accent);padding:8px 14px;border-radius:8px;z-index:50}
 .skip:focus{left:12px}
 
 /* header */
-.top{position:fixed;inset:0 0 auto 0;height:var(--head);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(16px,4vw,56px);background:rgba(16,42,50,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:20}
+.top{position:fixed;inset:0 0 auto 0;height:var(--head);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(16px,4vw,56px);background:rgba(12,23,48,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:20}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
 .brand span{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:6px}
 .nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
@@ -62,7 +62,7 @@ html{scroll-behavior:smooth}
 .ledger{max-height:420px}
 
 /* type */
-.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin:0 0 12px}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin:0 0 12px}
 h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;letter-spacing:-.01em}
 h1{font-size:clamp(40px,6vw,66px);line-height:1.06}
 h2{font-size:clamp(28px,3.6vw,44px);line-height:1.1}
@@ -78,7 +78,7 @@ em.hl{font-style:normal;color:var(--accent)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);color:var(--text);background:transparent;cursor:pointer}
 .btn:hover{border-color:var(--accent);color:var(--text)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.btn.primary:hover{background:#7FE3EB;color:var(--on-accent)}
+.btn.primary:hover{background:#FFD86B;color:var(--on-accent)}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
@@ -118,15 +118,15 @@ td .sub{font-size:12px;color:var(--muted);margin-left:6px}
 /* pipeline */
 .pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
 .step{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:13px 16px}
-.step .n{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:1px}
+.step .n{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:1px}
 .step h3{font-size:16px;margin-top:4px}
 .step p{margin:4px 0 0;font-size:13px;color:var(--muted);line-height:1.45}
 .step.tower{grid-column:span 2;background:var(--surf2);border-color:var(--accent)}
 
 /* gates */
 .gates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
-.gate{border-top:2px solid var(--accent);padding-top:16px}
-.gate .n{font-family:var(--mono);font-size:24px;color:var(--accent)}
+.gate{border-top:2px solid var(--line);padding-top:16px}
+.gate .n{font-family:var(--mono);font-size:24px;color:var(--text)}
 .gate p{margin:6px 0 0;color:var(--muted);font-size:14px}
 
 .ledger{max-height:420px;overflow:auto}
@@ -148,24 +148,68 @@ td .sub{font-size:12px;color:var(--muted);margin-left:6px}
   .g3,.g2,.g4,.pipe,.gates{grid-template-columns:1fr}
   .step.tower{grid-column:auto}
 }
-.nav a.nav-cta{flex:none;width:40px;height:40px;min-height:40px;padding:0;margin:2px 0 2px 8px;border:0;border-radius:50%;background:#000;color:#EAF1F2;justify-content:center;align-self:center}
-.nav a.nav-cta:hover,.nav a.nav-cta[aria-current="true"]{background:#12161A;color:#EAF1F2;box-shadow:0 0 0 2px rgba(0,194,209,.55)}
+.nav a.nav-cta{flex:none;width:40px;height:40px;min-height:40px;padding:0;margin:2px 0 2px 8px;border:0;border-radius:50%;background:#000;color:#E8EEF6;justify-content:center;align-self:center}
+.nav a.nav-cta:hover,.nav a.nav-cta[aria-current="true"]{background:#141A26;color:#E8EEF6;box-shadow:0 0 0 2px rgba(255,201,60,.55)}
 .nav a.nav-cta .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .brand .logo-lockup{display:block;height:34px;width:auto}
 @media (max-width:420px){.brand .logo-lockup{height:28px}}
-.nav a.nav-cta:hover,.nav a.nav-cta[aria-current="true"]{box-shadow:0 0 0 2px #00C2D1}
+.nav a.nav-cta:hover,.nav a.nav-cta[aria-current="true"]{box-shadow:0 0 0 2px #FFC93C}
 /* mobile menu (matches the Menu button on the other pages) */
-.menu-btn{display:none;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:rgba(29,57,66,.85);color:var(--text);font:500 15px var(--body,Inter),sans-serif;cursor:pointer}
+.menu-btn{display:none;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:rgba(22,36,74,.85);color:var(--text);font:500 15px var(--body,Inter),sans-serif;cursor:pointer}
 .menu-btn .i-close{display:none}
 @media (max-width:760px){
   .menu-btn{display:inline-flex}
-  .top .nav{display:none;position:fixed;top:var(--head);left:0;right:0;flex-direction:column;gap:0;padding:8px clamp(16px,4vw,56px) 16px;background:rgba(12,34,42,.98);border-bottom:1px solid var(--line);overflow:visible;max-height:calc(100vh - var(--head));overflow-y:auto}
+  .top .nav{display:none;position:fixed;top:var(--head);left:0;right:0;flex-direction:column;gap:0;padding:8px clamp(16px,4vw,56px) 16px;background:rgba(9,18,38,.98);border-bottom:1px solid var(--line);overflow:visible;max-height:calc(100vh - var(--head));overflow-y:auto}
   .top.open .nav{display:flex}
   .top.open .menu-btn .i-open{display:none}.top.open .menu-btn .i-close{display:inline}
   .top .nav a{min-height:48px;border-bottom:1px solid var(--line);font-size:16px}
   .top .nav a[aria-current="true"]{border-bottom-color:var(--line);color:var(--accent)}
   .top .nav a.nav-cta{width:44px;height:44px;min-height:44px;margin:12px 0 0;border-bottom:0;align-self:flex-start}
 }
+
+/* ---------- motion v6 (17 Dec 2026) ---------- */
+.stat.key b{color:var(--accent)}
+.pfline{margin:22px 0 0;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px 16px 10px}
+.pfline svg{width:100%;height:auto;display:block}
+.pfline figcaption{font-size:12px;color:var(--muted);margin-top:6px}
+.pf-grid{stroke:rgba(157,180,214,.10)}
+.pf-base{stroke:#9DB4D6;stroke-dasharray:5 6;opacity:.7}
+.pf-ax{fill:#9DB4D6;font:11px var(--mono)}
+.pf-line{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.pf-dot{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:opacity .3s,transform .45s cubic-bezier(.2,1.8,.4,1)}
+.pf-dot.up{fill:var(--pos)} .pf-dot.down{fill:var(--neg)}
+.pfline.drawn .pf-dot{opacity:1;transform:scale(1)}
+.stamp-ready .tag{opacity:0;transform:scale(2.2) rotate(-12deg)}
+.stamp-ready .tag.stamped{animation:stamp .42s cubic-bezier(.2,1.5,.35,1) forwards}
+@keyframes stamp{0%{opacity:0;transform:scale(2.2) rotate(-12deg)}70%{opacity:1;transform:scale(.92) rotate(-2deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+.flap{margin-top:22px;background:#070F20;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font:500 clamp(10px,1.02vw,14px)/1 var(--mono)}
+.flap-row{display:flex;gap:1.1ch;white-space:nowrap;margin-bottom:4px}
+.flap-col{display:inline-flex;gap:2px}
+.fc{display:inline-block;width:1.08em;padding:5px 0;text-align:center;background:#16244A;color:#E8EEF6;border-radius:3px;position:relative;box-shadow:inset 0 -1px 0 rgba(0,0,0,.35)}
+.fc::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(7,15,32,.75)}
+.fc.f{animation:flip .11s ease-out}
+@keyframes flip{0%{transform:scaleY(.15)}100%{transform:scaleY(1)}}
+.flap-row.head .fc{background:transparent;box-shadow:none;color:#9DB4D6;font-size:.8em}
+.flap-row.head .fc::after{display:none}
+.flap-row.head{margin-bottom:8px}
+.flap-row.pos .c4 .fc{color:var(--pos)} .flap-row.neg .c4 .fc{color:var(--neg)} .flap-row.dim .c4 .fc{color:#9DB4D6}
+.fulltbl{margin-top:14px}
+.fulltbl summary{cursor:pointer;font-size:14px;color:var(--muted);min-height:40px;display:flex;align-items:center}
+.fulltbl summary:hover{color:var(--text)}
+.fulltbl summary::-webkit-details-marker{display:none}
+.fulltbl summary::before{content:"+";font-family:var(--mono);width:22px;height:22px;margin-right:10px;border:1px solid var(--line);border-radius:6px;display:inline-flex;align-items:center;justify-content:center}
+.fulltbl[open] summary::before{content:"\2212"}
+.tower3d{max-width:760px;margin:26px auto 6px}
+.tower3d svg{width:100%;height:auto;display:block;overflow:visible}
+.t-top{fill:#16244A;stroke:rgba(157,180,214,.45);stroke-width:1}
+.t-side.l{fill:#101D3B;stroke:rgba(157,180,214,.25)} .t-side.r{fill:#0B1630;stroke:rgba(157,180,214,.25)}
+.t-layer.cap .t-top{fill:#1B2A52;stroke:var(--accent);stroke-width:1.6}
+.t-layer.cap .t-side{stroke:rgba(255,201,60,.45)}
+.t-lab line{stroke:rgba(157,180,214,.45)}
+.t-n{fill:#9DB4D6;font:500 15px var(--mono)}
+.t-name{fill:#E8EEF6;font:600 17px var(--display)}
+.t-layer.cap .t-n,.t-layer.cap .t-name{fill:var(--accent)}
+@media (max-width:640px){.t-name{font-size:22px}.t-n{font-size:19px}.flap{padding:12px 10px;font-size:10px}.fc{width:1.02em}.flap-row{gap:1.3ch}}
 </style>
 </head>
 <body>
@@ -173,7 +217,7 @@ td .sub{font-size:12px;color:var(--muted);margin-left:6px}
 
 <header class="top">
   <a class="brand" href="#home" aria-label="YV Orbit home">
-    <svg class="logo-lockup" width="159.5" height="34" viewBox="551 172 1670.1 356" role="img" aria-label="YV Orbit"><g fill="#EAF1F2"><path d="M583 172L662 172L768 298L874 172L952 172L798 355L798 450L915 263L983 263L817 528L736 528L736 355Z"/><path d="M551 263L618 263L720 414L720 519Z"/><g transform="translate(477.80 -561.93) scale(1.5)"><path d="M375 571H394L411 599L428 571H447L419 617V645H403V617Z M491 571H509L529.5 615.8L550 571H568L535.5 645H523.5Z M708 569A40 39 0 1 0 708.001 569Z M708 584A23.5 24 0 1 1 707.999 584Z M801 571H836.5A25.5 24 0 0 1 836.5 619H817V645H801Z M817 585V606H836.5A10.5 10.5 0 0 0 836.5 585Z M828 617H846L864 645H846Z M918 571H950A26 18.25 0 0 1 950 607.5H954A24 18.75 0 0 1 954 645H918Z M934 585V601H950A8 8 0 0 0 950 585Z M934 614V632H952A9 9 0 0 0 952 614Z M1032 571H1048V645H1032Z M1101 571H1162V585H1139V645H1123V585H1101Z"/></g></g><path fill="#00C2D1" d="M707 172L829 172L768 251Z"/></svg>
+    <svg class="logo-lockup" width="169.6" height="34" viewBox="-4 -4 798 160" role="img" aria-label="YV Orbit"><g transform="translate(-32 -24)"><path fill="#FFC93C" d="M80.5 24H119.5L100 56.6Z"/><g fill="none" stroke="#E8EEF6" stroke-width="7" stroke-linejoin="miter" stroke-miterlimit="10"><path d="M32 24H69.3L100 75.2L130.7 24H168L100 137.3Z"/><path d="M84 126.7L100 153.3L116 126.7V176H84Z"/></g></g><path fill="#E8EEF6" transform="translate(176 45.8) scale(0.78) translate(-374.8 -569.2)" d="M375 571H394L411 599L428 571H447L419 617V645H403V617Z M491 571H509L529.5 615.8L550 571H568L535.5 645H523.5Z M708 569A40 39 0 1 0 708.001 569Z M708 584A23.5 24 0 1 1 707.999 584Z M801 571H836.5A25.5 24 0 0 1 836.5 619H817V645H801Z M817 585V606H836.5A10.5 10.5 0 0 0 836.5 585Z M828 617H846L864 645H846Z M918 571H950A26 18.25 0 0 1 950 607.5H954A24 18.75 0 0 1 954 645H918Z M934 585V601H950A8 8 0 0 0 950 585Z M934 614V632H952A9 9 0 0 0 952 614Z M1032 571H1048V645H1032Z M1101 571H1162V585H1139V645H1123V585H1101Z"/></svg>
   </a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sections-nav"><svg class="i-open" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="i-close" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Menu</button>
   <nav class="nav" id="sections-nav" aria-label="Sections">
@@ -203,18 +247,18 @@ td .sub{font-size:12px;color:var(--muted);margin-left:6px}
         <a class="btn" href="#tower">Latest Tower runs</a>
       </div>
       <div class="stats">
-        <div class="stat"><b data-n-tests>29</b><span>tests on the record</span></div>
-        <div class="stat"><b data-n-tower>7</b><span>Tower Autopilot runs</span></div>
-        <div class="stat"><b>8</b><span>locked EA versions</span></div>
-        <div class="stat"><b>11</b><span>in-house tools</span></div>
+        <div class="stat key"><b data-count data-n-tests>29</b><span>tests on the record</span></div>
+        <div class="stat"><b data-count data-n-tower>7</b><span>Tower Autopilot runs</span></div>
+        <div class="stat"><b data-count>8</b><span>locked EA versions</span></div>
+        <div class="stat"><b data-count>11</b><span>in-house tools</span></div>
       </div>
     </div>
     <svg class="orbit" viewBox="0 0 400 420" role="img" aria-label="Every test in orbit: distance from the centre is profit factor. Inside the dashed ring lost money, outside made money.">
-      <g class="ring"><circle cx="200" cy="200" r="180" fill="none" stroke="#2C4C56"/><circle cx="380" cy="200" r="6" fill="#00C2D1"/><circle cx="68" cy="320" r="5" fill="#00C2D1"/><circle cx="260" cy="30" r="5" fill="#00C2D1"/></g>
-      <circle cx="200" cy="200" r="128" fill="none" stroke="#00C2D1" stroke-width="1.5" stroke-dasharray="6 7"/>
-      <g class="ring r2"><circle cx="200" cy="200" r="76" fill="none" stroke="#2C4C56"/><circle cx="276" cy="200" r="5" fill="#EE9A8E"/><circle cx="146" cy="146" r="5" fill="#EE9A8E"/><circle cx="170" cy="268" r="4" fill="#EE9A8E"/></g>
-      <g transform="translate(100.57 154.63) scale(0.1296)"><g fill="#EAF1F2"><path d="M583 172L662 172L768 298L874 172L952 172L798 355L798 450L915 263L983 263L817 528L736 528L736 355Z"/><path d="M551 263L618 263L720 414L720 519Z"/></g><path fill="#00C2D1" d="M707 172L829 172L768 251Z"/></g>
-      <text x="200" y="412" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#A9BBC1">dashed ring = PF 1.00 · inside lost · outside made</text>
+      <g class="ring"><circle cx="200" cy="200" r="180" fill="none" stroke="#24365F"/><circle cx="380" cy="200" r="6" fill="#5BE0A3"/><circle cx="68" cy="320" r="5" fill="#5BE0A3"/><circle cx="260" cy="30" r="5" fill="#5BE0A3"/></g>
+      <circle cx="200" cy="200" r="128" fill="none" stroke="#9DB4D6" stroke-width="1.2" stroke-dasharray="6 7"/>
+      <g class="ring r2"><circle cx="200" cy="200" r="76" fill="none" stroke="#24365F"/><circle cx="276" cy="200" r="5" fill="#FF8080"/><circle cx="146" cy="146" r="5" fill="#FF8080"/><circle cx="170" cy="268" r="4" fill="#FF8080"/></g>
+      <g transform="translate(200 200) scale(0.42) translate(-100 -100)"><path fill="#FFC93C" d="M80.5 24H119.5L100 56.6Z"/><g fill="none" stroke="#E8EEF6" stroke-width="5" stroke-linejoin="miter" stroke-miterlimit="10"><path d="M32 24H69.3L100 75.2L130.7 24H168L100 137.3Z"/><path d="M84 126.7L100 153.3L116 126.7V176H84Z"/></g></g>
+      <text x="200" y="412" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#9DB4D6">dashed ring = PF 1.00 · inside lost · outside made</text>
     </svg>
   </div>
 </section>
@@ -225,10 +269,11 @@ td .sub{font-size:12px;color:var(--muted);margin-left:6px}
     <p class="eyebrow">01 / Results</p>
     <h2><span data-n-loss>13</span> of <span data-n-tests>29</span> published tests lost money. They are all here.</h2>
     <div class="grid g3 sec">
-      <div class="card"><div class="big" data-n-tests>29</div><p>tests on the record, plus <span data-n-updates>1</span> update</p></div>
-      <div class="card"><div class="big pos" data-n-win>16</div><p>above breakeven</p></div>
-      <div class="card"><div class="big neg" data-n-loss>13</div><p>below breakeven</p></div>
+      <div class="card"><div class="big" data-count data-n-tests>29</div><p>tests on the record, plus <span data-n-updates>1</span> update</p></div>
+      <div class="card"><div class="big pos" data-count data-n-win>16</div><p>above breakeven</p></div>
+      <div class="card"><div class="big neg" data-count data-n-loss>13</div><p>below breakeven</p></div>
     </div>
+    <figure class="pfline" id="pfline"><figcaption>Profit factor of every test, in record order. Dashed line = PF 1.00: points under it lost money. PF above 2.5 is drawn at 2.5.</figcaption></figure>
     <div class="tbl ledger">
       <table>
         <thead><tr><th>#</th><th>Test</th><th>Type</th><th>Symbol · TF</th><th>Trades</th><th>Net</th><th>PF</th></tr></thead>
@@ -250,7 +295,7 @@ td .sub{font-size:12px;color:var(--muted);margin-left:6px}
     <p class="eyebrow">02 / Tower Autopilot runs · Nov 2026</p>
     <h2>One EA in. Every test. One verdict out.</h2>
     <p class="lead">7 full runs on 6 XAUUSD EAs (EA 009 ran twice): 12 months of real ticks on M1 – H1, then 3 years of combinations, Monte Carlo, walk-forward and sensitivity. No EA reached KEEP. Click an EA for its report.</p>
-    <div class="tbl">
+    <div class="tbl stamps">
       <table>
         <thead><tr><th>Date</th><th>EA</th><th>Best TF · 12 months real ticks</th><th>Verdict</th><th>Score</th><th>Main reason</th></tr></thead>
         <tbody>
@@ -272,6 +317,8 @@ td .sub{font-size:12px;color:var(--muted);margin-left:6px}
   <div class="wrap">
     <p class="eyebrow">03 / EA Library</p>
     <h2>Final versions. <em class="hl">Tested</em> only.</h2>
+    <div class="flap" id="flap" aria-hidden="true"></div>
+    <details class="fulltbl"><summary>Full table: net result, trades, broker and test period</summary>
     <div class="tbl">
       <table>
         <thead><tr><th>EA</th><th>Symbol · TF · broker</th><th>Net</th><th>PF</th><th>Trades</th><th>Status</th></tr></thead>
@@ -287,6 +334,7 @@ td .sub{font-size:12px;color:var(--muted);margin-left:6px}
         </tbody>
       </table>
     </div>
+    </details>
     <p class="note"><b class="mono">Compile Check · 17 Nov 2026:</b> 414 EA codes compiled with MetaEditor · <span class="pos">379 passed</span> (331 clean, 48 with warnings) and went on to testing · <span class="neg">35 code faults</span> sent to Broken Code for repair.</p>
     <p class="small" style="margin-top:10px">All EAs are MQL5 for MetaTrader 5, fixed 0.01 or 0.02 lots. Report images: <a href="evidence.html">report library</a> (records #19 – #28).</p>
   </div>
@@ -320,6 +368,7 @@ td .sub{font-size:12px;color:var(--muted);margin-left:6px}
     <p class="eyebrow">05 / Tools</p>
     <h2>The test pipeline we built for our <em class="hl">own</em> work</h2>
     <p class="lead">Windows tools that drive the MetaTrader 5 Strategy Tester. Used in order 01 → 07, or all at once through the Tower. <a href="tools.html#indian-market">Indian market tools</a> are on the tools page.</p>
+    <div class="tower3d" id="tower3d"></div>
     <div class="pipe">
       <div class="step"><div class="n">01 · v1.2.0</div><h3>Reverse Engine</h3><p>Decodes an EA from its MT5 trade history and builds a replica to compare.</p></div>
       <div class="step"><div class="n">02 · v1.6.0</div><h3>EA Audit &amp; Fix</h3><p>Audits the logic and makes one self-contained EA file. Originals never change.</p></div>
@@ -376,8 +425,8 @@ td .sub{font-size:12px;color:var(--muted);margin-left:6px}
     </div>
     <div class="card">
       <div style="display:flex;align-items:center;gap:14px">
-        <svg width="54.6" height="45" viewBox="551 172 432 356" aria-hidden="true"><g fill="#EAF1F2"><path d="M583 172L662 172L768 298L874 172L952 172L798 355L798 450L915 263L983 263L817 528L736 528L736 355Z"/><path d="M551 263L618 263L720 414L720 519Z"/></g><path fill="#00C2D1" d="M707 172L829 172L768 251Z"/></svg>
-        <div><svg width="132.1" height="13" viewBox="374.8 569.2 787.4 77.5" role="img" aria-label="YV Orbit" style="display:block;margin:2px 0 6px"><path fill="#EAF1F2" d="M375 571H394L411 599L428 571H447L419 617V645H403V617Z M491 571H509L529.5 615.8L550 571H568L535.5 645H523.5Z M708 569A40 39 0 1 0 708.001 569Z M708 584A23.5 24 0 1 1 707.999 584Z M801 571H836.5A25.5 24 0 0 1 836.5 619H817V645H801Z M817 585V606H836.5A10.5 10.5 0 0 0 836.5 585Z M828 617H846L864 645H846Z M918 571H950A26 18.25 0 0 1 950 607.5H954A24 18.75 0 0 1 954 645H918Z M934 585V601H950A8 8 0 0 0 950 585Z M934 614V632H952A9 9 0 0 0 952 614Z M1032 571H1048V645H1032Z M1101 571H1162V585H1139V645H1123V585H1101Z"/></svg><div class="small">Tested. Not promised.</div></div>
+        <svg width="43.2" height="48" viewBox="28 20 144 160" aria-hidden="true"><path fill="#FFC93C" d="M80.5 24H119.5L100 56.6Z"/><g fill="none" stroke="#E8EEF6" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="10"><path d="M32 24H69.3L100 75.2L130.7 24H168L100 137.3Z"/><path d="M84 126.7L100 153.3L116 126.7V176H84Z"/></g></svg>
+        <div><svg width="132.1" height="13" viewBox="374.8 569.2 787.4 77.5" role="img" aria-label="YV Orbit" style="display:block;margin:2px 0 6px"><path fill="#E8EEF6" d="M375 571H394L411 599L428 571H447L419 617V645H403V617Z M491 571H509L529.5 615.8L550 571H568L535.5 645H523.5Z M708 569A40 39 0 1 0 708.001 569Z M708 584A23.5 24 0 1 1 707.999 584Z M801 571H836.5A25.5 24 0 0 1 836.5 619H817V645H801Z M817 585V606H836.5A10.5 10.5 0 0 0 836.5 585Z M828 617H846L864 645H846Z M918 571H950A26 18.25 0 0 1 950 607.5H954A24 18.75 0 0 1 954 645H918Z M934 585V601H950A8 8 0 0 0 950 585Z M934 614V632H952A9 9 0 0 0 952 614Z M1032 571H1048V645H1032Z M1101 571H1162V585H1139V645H1123V585H1101Z"/></svg><div class="small">Tested. Not promised.</div></div>
       </div>
       <p class="risk" style="margin-top:18px">Trading leveraged products such as forex, gold and crypto CFDs carries a high risk of loss. Backtests and reports describe past behaviour, are not investment advice and do not promise future results. Test any EA on a demo account first. <a href="risk.html">Full risk disclosure</a>.</p>
       <p class="small" style="margin-top:14px">© 2026 YV Orbit · yvorbit.com</p>
@@ -435,6 +484,7 @@ td .sub{font-size:12px;color:var(--muted);margin-left:6px}
   mark(location.hash ? location.hash.slice(1) : 'home');
 })();
 </script>
+<script src="assets/motion.js"></script>
 <script>
 (function(){var top=document.querySelector('.top'),b=top&&top.querySelector('.menu-btn');if(!b)return;
 function set(o){top.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}

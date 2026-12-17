@@ -40,7 +40,7 @@
   var canvas = $(".hero-canvas"), anchor = $(".hero-mark");
   if (canvas && anchor && canvas.getContext) {
     var ctx = canvas.getContext("2d");
-    var POS = css("--pos-text", "#9BD3A9"), NEG = css("--neg", "#EE9A8E"), GOLD = css("--accent", "#00C2D1"), COOL = css("--cool", "#5FB8C2");
+    var POS = css("--pos-text", "#5BE0A3"), NEG = css("--neg", "#FF8080"), GOLD = css("--accent", "#FFC93C"), COOL = css("--cool", "#9DB4D6");
     var W, H, dpr, cx, cy, base, tilt = -0.2, squash = 0.36, mx = 0, my = 0, tmx = 0, tmy = 0;
     var stars = [];
     var sats = tests.map(function (r, i) {
@@ -93,7 +93,7 @@
       // dust
       for (var i = 0; i < stars.length; i++) {
         var st = stars[i], tw = 0.35 + 0.35 * Math.sin(t * 0.001 * st.s + st.t);
-        ctx.fillStyle = "rgba(234,241,242," + (tw * 0.55).toFixed(3) + ")";
+        ctx.fillStyle = "rgba(232,238,246," + (tw * 0.55).toFixed(3) + ")";
         ctx.fillRect(st.x - mx * st.r * 3, st.y - my * st.r * 3, st.r, st.r);
       }
 

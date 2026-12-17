@@ -81,13 +81,13 @@
       s += '<text class="tick-label" x="' + x(t) + '" y="' + (base + 38) + '" text-anchor="middle">' + t.toFixed(2) + "</text>";
     });
     s += '<line class="breakeven" x1="' + x(1) + '" x2="' + x(1) + '" y1="' + (top - 22) + '" y2="' + (base + 14) + '"/>';
-    s += '<text class="side-label" fill="#8FC1A0" x="' + (x(1) + 12) + '" y="' + (top - 10) + '">Made money</text>';
-    s += '<text class="side-label" fill="#D9A3AE" x="' + (x(1) - 12) + '" y="' + (top - 10) + '" text-anchor="end">Lost money</text>';
+    s += '<text class="side-label" fill="#5BE0A3" x="' + (x(1) + 12) + '" y="' + (top - 10) + '">Made money</text>';
+    s += '<text class="side-label" fill="#FF8080" x="' + (x(1) - 12) + '" y="' + (top - 10) + '" text-anchor="end">Lost money</text>';
     placed.forEach(function (p) {
       var cy = base - p.lane * (gap + 2), win = p.r.pf >= 1, fwd = p.r.kind === "forward";
-      var col = win ? "#8FC1A0" : "#D9A3AE";
+      var col = win ? "#5BE0A3" : "#FF8080";
       s += '<circle class="dot" tabindex="0" data-id="' + p.r.id + '" cx="' + p.cx.toFixed(1) + '" cy="' + cy + '" r="' + rad + '" ' +
-        (fwd ? 'fill="#22402F" stroke="' + col + '" stroke-width="2.5"' : 'fill="' + col + '"') + "><title>" + esc(p.r.name) + "</title></circle>";
+        (fwd ? 'fill="#16244A" stroke="' + col + '" stroke-width="2.5"' : 'fill="' + col + '"') + "><title>" + esc(p.r.name) + "</title></circle>";
     });
     s += "</svg>";
     strip.insertAdjacentHTML("afterbegin", s);

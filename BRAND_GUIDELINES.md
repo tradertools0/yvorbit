@@ -1,86 +1,101 @@
 # YV Orbit: brand guidelines (logo and colour)
 
-Version 2026-12-12. These rules apply to yvorbit.com, every YV Orbit tool (existing and future), every report and every result screen.
+Version 2026-12-17 ("Midnight Navy", Palette B). Replaces the 2026-12-12 Deep Petrol / Ion Cyan version.
+These rules apply to yvorbit.com, every YV Orbit tool (existing and future), every report, reel and post.
 
 ## 1. Logo
 
-### Master geometry (locked)
-The Hidden YV monogram and the YV ORBIT wordmark are rebuilt as vectors from the final approved master reference. Do not redraw, re-space, re-type or reinterpret them. Always use the files in `svg/`.
+### Wireframe Hidden YV (final, 17 Dec 2026)
+* **Symbol:** the Hidden YV (pointed V seated into a V-notched stem) drawn as an **outline only**. Never filled.
+* **Signature triangle:** solid, points down, sits in the top notch of the V. Sunflower in colour versions.
+* **Wordmark:** "YV ORBIT" in custom-drawn geometric capitals with wide tracking. Vector artwork, never typed in a font.
+* **Symbol geometry** (SVG, viewBox `28 20 144 160`):
+  `M32 24H69.3L100 75.2L130.7 24H168L100 137.3Z` + `M84 126.7L100 153.3L116 126.7V176H84Z`, triangle `M80.5 24H119.5L100 56.6Z`.
 
-* **Monogram:** the pointed Y/V body with a stem, plus a separate left bar with a narrow gap between the bar and the stem.
-* **Signature triangle:** points down, sits in the top notch and is always Ion Cyan in colour versions.
-* **Wordmark:** "YV ORBIT" in custom-drawn geometric capitals with wide tracking. It is vector artwork, never typed in a font.
+### Line weight
+| Version | Outline weight (symbol units) | Use |
+|---|---|---|
+| Master | 2.6 – 3.4 | 200 px and larger: website hero, reels, covers, OG image |
+| Small-size | 5 – 7 | Favicon, DP, app icon, header lockup, 24 – 128 px |
 
 ### Colour mapping
 | Element | On dark (primary) | On light |
 |---|---|---|
-| Background | Deep Petrol `#102A32` | Cloud White `#F4F7F7` |
-| Monogram | Titanium `#EAF1F2` | Deep Petrol `#102A32` |
-| Signature triangle | Ion Cyan `#00C2D1` | Ion Cyan `#00C2D1` |
-| Wordmark | Titanium `#EAF1F2` | Deep Petrol `#102A32` |
+| Background | Midnight Navy `#0C1730` | Ice Paper `#F4F7FB` |
+| Symbol outline | Ice White `#E8EEF6` | Midnight Navy `#0C1730` |
+| Signature triangle | Sunflower `#FFC93C` | Deep Sunflower `#F2B300` |
+| Wordmark | Ice White `#E8EEF6` | Midnight Navy `#0C1730` |
 
-Pure white (`#FFFFFF`) is never used. The old burgundy triangle and the old green backgrounds are retired.
+Pure white (`#FFFFFF`) is never used.
 
-### Variants
+### Files (`assets/brand/`)
 | File | Use |
 |---|---|
-| `yv-orbit-lockup-stacked-*` | Primary lockup: splash screens, About pages, reports, social posts |
-| `yv-orbit-lockup-horizontal-*` | Website header, tool title bars, report headers |
-| `yv-orbit-symbol-*` | Small spaces, watermarks, the corner logo in tool windows |
-| `yv-orbit-app-icon-dark / light / surface` | App and EXE icons, profile pictures. Use `surface` when the icon sits on a Deep Petrol page |
-| `yv-orbit-icon-square-dark` | Full-bleed square for platforms that apply their own mask (Apple touch icon, Android) |
-| `*-mono-titanium / *-mono-petrol` | One-colour use only: embossing, single-ink print, overlays on photos |
-| `web/` | Ready-made `favicon.ico/.svg`, `favicon-192/512`, `apple-touch-icon`, `og-image-2026` and `yv-symbol.svg` for the site |
+| `yv-orbit-logo.svg` | Horizontal lockup (symbol + wordmark) |
+| `yv-orbit-symbol.svg`, `yv-symbol.svg` | Symbol alone, transparent background |
+| `favicon.svg/.ico`, `favicon-192/512.png`, `apple-touch-icon.png` | Small-size icon on Midnight Navy |
+| `yv-holo-symbol.svg` | Icon on Navy Surface, used as image placeholder |
+| `og-image-2026.jpg` | 1200 × 630 share image |
 
-### Clear space and minimum size
-* **Clear space:** keep at least the height of the signature triangle empty on every side of the logo.
-* **Minimum width:** symbol 24 px, horizontal lockup 160 px, stacked lockup 120 px. Below 24 px, use the favicon file.
-* **Don'ts:** do not stretch, rotate, outline, add glows or shadows, recolour the triangle, or place the logo on busy backgrounds without a Deep Petrol panel behind it.
+### Don'ts
+No fill inside the outline, no glow or shadow behind the logo, no circle or ring around it, no stretching or rotating, no recolouring the triangle.
 
-## 2. Colour palette
-| Token | Hex | Role |
-|---|---|---|
-| Deep Petrol | `#102A32` | Primary background |
-| Petrol Surface | `#1D3942` | Cards, panels, inputs |
-| Ion Cyan | `#00C2D1` | Accent, active tab, focus, key numbers. Use sparingly |
-| Titanium White | `#EAF1F2` | Logo, headings, primary text on dark |
-| Steel Slate | `#657780` | Secondary text, dividers, disabled states |
-| Cloud White | `#F4F7F7` | Light theme background |
+## 2. Colour palette (60-30-10)
+| Share | Token | Hex | Role |
+|---|---|---|---|
+| 60% | Midnight Navy | `#0C1730` | Page / reel / post background |
+| | Navy Alt | `#101D3B` | Alternate section background |
+| | Navy Surface | `#16244A` | Cards, panels, inputs |
+| | Navy Line | `#24365F` | Borders, hairlines, grid |
+| 30% | Powder Blue | `#9DB4D6` | Secondary text, labels, chart axes |
+| | Ice White | `#E8EEF6` | Headlines, body text, logo |
+| 10% | Sunflower | `#FFC93C` | One accent per screen |
+| | Deep Sunflower | `#F2B300` | Accent on light backgrounds (shapes only) |
+| | Ice Paper | `#F4F7FB` | Light theme / print background |
 
-The CSS variables are in `yv-orbit-tokens.css`. Tools written in other frameworks (Tkinter, MQL5 dashboards) must copy these exact hex values from this table.
+**Sunflower goes only on:** one headline word, the single key number, the signature triangle, the primary button, the black ▶ button's hover ring, line-draw strokes (equity / PF lines), the active nav marker.
+Text on Sunflower is always Midnight Navy.
+
+The CSS variables are in `assets/yv-orbit-tokens.css`. Tools in other frameworks (Tkinter, MQL5 dashboards) copy the hex values from this table.
 
 ## 3. Typography
 Sora for headings, Inter for body and UI text, IBM Plex Mono for numbers and data. The wordmark is artwork and is never set in a font.
 
-## 4. Supporting UI shades (derived, website and tools)
-These are tints of the core palette, used only where the six core colours can't do the job.
-
+## 4. Supporting UI shades
 | Use | Hex |
 |---|---|
-| Deeper background (page bottom, footers) | `#0C222A`, `#08181E` |
-| Raised surface / hover | `#234550` |
-| Input field | `#16323B` |
-| Hairline border | `#2C4C56` or Steel Slate at 38% alpha |
-| Muted body text on dark | `#A9BBC1` |
-| Faint text on dark (Steel Slate is too low-contrast for small text) | `#93A6AF` |
-| Accent hover | `#7FE3EB` |
+| Deeper background (footers, board panels) | `#091226`, `#070F20` |
+| Raised surface / hover | `#1D2E5A` |
+| Input field | `#111E3E` |
+| Faint text on dark | `#8299BD` |
+| Steel (disabled, dividers) | `#6F84A8` |
+| Accent hover | `#FFD86B` |
 
-## 5. Functional state colours
-Trading results keep their meaning on every screen, in every tool. These colours are not brand colours, so never use them for decoration.
-
+## 5. Functional state colours (data only, never decoration)
 | State | Hex |
 |---|---|
-| Profit / pass | `#9BD3A9` |
-| Loss / fail / reject | `#EE9A8E` |
-| Warning | `#E9C98B` |
+| Profit / pass / KEEP | `#5BE0A3` |
+| Loss / fail / REJECT | `#FF8080` |
+| Warning / REVIEW | `#F0A35E` |
 
-## 6. Images and evidence
-* **Redrawn report cards, Tower reports and tool screenshots** must use the Deep Petrol theme and the new logo.
-* **Raw broker or MT5 screenshots** are evidence. Never recolour, retouch or re-brand them. Show them as captured, and put any branding only in the frame around them.
-* **The `assets/evidence/original/` folder** holds the source images and stays untouched.
+## 6. Motion (website)
+| Effect | Where | Rule |
+|---|---|---|
+| Count-up | Hero stats, result cards | Once, when first visible |
+| Line draw + dot pop | PF chart in Results | Sunflower line, gain/loss dots |
+| Stamp | Tower verdict tags | Real verdicts only (KEEP / REVIEW / REJECT / ERROR) |
+| Split-flap board | EA Library | Built from the library table; full table stays one click away |
+| Exploded view | Tools: the Tower | Scroll-driven, 7 tool floors + Tower Autopilot cap |
 
-## 7. Adding a new tool or page
+One main effect per section. Visitors with "reduce motion" see the final state with no animation.
+
+## 7. Images and evidence
+* **Redrawn report cards, Tower reports and tool screenshots** should move to the Midnight Navy theme when they are next redrawn.
+* **Raw broker or MT5 screenshots** are evidence. Never recolour, retouch or re-brand them.
+* **`assets/evidence/original/`** holds the source images and stays untouched.
+
+## 8. Adding a new tool or page
 1. Import `assets/yv-orbit-tokens.css` (web) or copy the hex values from this file (desktop / MQL5).
-2. Put the horizontal lockup top-left at 28–34 px height. Use the symbol alone when space is tight.
-3. Use Deep Petrol for the background, Petrol Surface for panels, Titanium for text and Ion Cyan for one primary action and the active state.
+2. Put the horizontal lockup top-left at 28 – 34 px height. Use the symbol alone when space is tight.
+3. Midnight Navy background, Navy Surface panels, Ice White text, Powder Blue labels, Sunflower for one accent.
 4. Exactly one main action uses the black round button with an off-white forward/play icon.

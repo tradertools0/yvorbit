@@ -38,22 +38,22 @@
     ctx.clearRect(0, 0, W, H);
     for (var i = 0; i < stars.length; i++) {
       var s = stars[i], a = still ? 0.55 : 0.35 + 0.4 * Math.sin(t * 0.001 * s.s + s.t);
-      ctx.fillStyle = s.b ? "rgba(170,215,185," + (a * 0.8).toFixed(3) + ")" : "rgba(234,241,242," + (a * 0.7).toFixed(3) + ")";
+      ctx.fillStyle = s.b ? "rgba(157,180,214," + (a * 0.8).toFixed(3) + ")" : "rgba(232,238,246," + (a * 0.7).toFixed(3) + ")";
       ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
     }
     orbits.forEach(function (o) {
       ctx.save();
       ctx.beginPath();
       ctx.ellipse(o.cx, o.cy, o.rx, o.ry, o.tilt, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(0,194,209,.07)"; ctx.lineWidth = 1; ctx.stroke();
+      ctx.strokeStyle = "rgba(157,180,214,.08)"; ctx.lineWidth = 1; ctx.stroke();
       o.sats.forEach(function (a0) {
         var a = a0 + (still ? 0 : t * o.w);
         var x = Math.cos(a) * o.rx, y = Math.sin(a) * o.ry, ct = Math.cos(o.tilt), st = Math.sin(o.tilt);
         var px = o.cx + x * ct - y * st, py = o.cy + x * st + y * ct;
         var g = ctx.createRadialGradient(px, py, 0, px, py, 14);
-        g.addColorStop(0, "rgba(127,227,235,.55)"); g.addColorStop(1, "rgba(0,194,209,0)");
+        g.addColorStop(0, "rgba(232,238,246,.45)"); g.addColorStop(1, "rgba(232,238,246,0)");
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, 14, 0, 6.283); ctx.fill();
-        ctx.fillStyle = "rgba(234,241,242,.9)"; ctx.beginPath(); ctx.arc(px, py, 1.8, 0, 6.283); ctx.fill();
+        ctx.fillStyle = "rgba(232,238,246,.9)"; ctx.beginPath(); ctx.arc(px, py, 1.8, 0, 6.283); ctx.fill();
       });
       ctx.restore();
     });

@@ -1,12 +1,17 @@
-/* YV Orbit design tokens — single source of truth for colour.
+/* YV Orbit design tokens — Palette B "Midnight Navy" (17 Dec 2026). Single source of truth for colour.
    Import this file in the website and every tool UI; never hard-code these hex values elsewhere. */
 :root {
-  --yv-deep-petrol:    #102A32; /* primary background */
-  --yv-petrol-surface: #1D3942; /* cards, panels, dark app-icon tile */
-  --yv-ion-cyan:       #00C2D1; /* signature triangle, primary accent, focus */
-  --yv-titanium:       #EAF1F2; /* logo, headings, primary text on dark */
-  --yv-steel-slate:    #657780; /* secondary text, borders, muted UI */
-  --yv-cloud-white:    #F4F7F7; /* light surfaces / light theme background */
+  --yv-navy:       #0C1730; /* 60% — primary background */
+  --yv-navy-alt:   #101D3B; /* alternate section background */
+  --yv-surface:    #16244A; /* cards, panels */
+  --yv-line:       #24365F; /* borders, grid */
+  --yv-powder:     #9DB4D6; /* 30% — secondary text, labels */
+  --yv-ice:        #E8EEF6; /* headlines, body text, logo outline */
+  --yv-sun:        #FFC93C; /* 10% — single accent, signature triangle */
+  --yv-sun-deep:   #F2B300; /* accent on light backgrounds */
+  --yv-paper:      #F4F7FB; /* light theme / print */
+  --yv-gain:       #5BE0A3; /* data only */
+  --yv-loss:       #FF8080; /* data only */
 
   --yv-font-heading: "Sora", system-ui, sans-serif;
   --yv-font-body:    "Inter", system-ui, sans-serif;
