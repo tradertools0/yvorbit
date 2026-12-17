@@ -203,4 +203,88 @@
     window.addEventListener("resize", update);
     update();
   })();
+
+  /* ---------- 6. Orbit engine (hero): every test orbits at its PF ---------- */
+  (function () {
+    var fig = document.getElementById("orbitEngine");
+    if (!fig) return;
+    var stage = fig.querySelector(".orbit-stage"), cv = stage.querySelector("canvas"), tip = stage.querySelector(".orbit-tip");
+    var ctx = cv.getContext("2d");
+    if (!ctx) return;
+    var tests = R.filter(function (r) { return r.pf !== null && r.pf !== undefined; });
+    function radius(pf) { var p = Math.max(0, Math.min(pf, 2.5)); return p <= 1 ? 62 + 66 * p : 128 + (p - 1) * (60 / 1.5); }
+    var latest = tests.length ? tests[tests.length - 1].id : null;
+    var bodies = tests.map(function (r, i) {
+      var rad = radius(r.pf);
+      return { r: r, rad: rad, a: (i * 2.39996) % 6.2832, w: 0.00042 * Math.pow(128 / rad, 1.5) * (i % 2 ? 1 : 0.86),
+        col: r.pf >= 1 ? "91,224,163" : "255,128,128", key: r.id === latest, x: 0, y: 0 };
+    });
+    var S = 1, dpr = 1, running = false, last = 0, hover = null;
+    function size() {
+      var b = stage.getBoundingClientRect();
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(b.width * dpr); cv.height = Math.round(b.height * dpr);
+      S = b.width / 400;
+      ctx.setTransform(dpr * S, 0, 0, dpr * S, 0, 0);
+    }
+    function place(b) { b.x = 200 + Math.cos(b.a) * b.rad; b.y = 200 + Math.sin(b.a) * b.rad; }
+    function dot(b, a) {
+      ctx.beginPath(); ctx.arc(b.x, b.y, b.key ? 4.6 : 3.4, 0, 6.2832);
+      ctx.fillStyle = "rgba(" + b.col + "," + a + ")"; ctx.fill();
+      if (b.key) { ctx.beginPath(); ctx.arc(b.x, b.y, 8.5, 0, 6.2832); ctx.strokeStyle = "rgba(255,201,60,.9)"; ctx.lineWidth = 1.2; ctx.stroke(); }
+      if (hover === b) { ctx.beginPath(); ctx.arc(b.x, b.y, 10, 0, 6.2832); ctx.strokeStyle = "rgba(232,238,246,.8)"; ctx.lineWidth = 1; ctx.stroke(); }
+    }
+    function frame(t) {
+      var dt = last ? Math.min(50, t - last) : 16; last = t;
+      /* fade old pixels so each body leaves a comet trail */
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.globalCompositeOperation = "destination-out"; ctx.fillStyle = "rgba(0,0,0,.075)";
+      ctx.fillRect(0, 0, cv.width, cv.height); ctx.restore();
+      bodies.forEach(function (b) {
+        var ox = b.x, oy = b.y;
+        b.a += b.w * dt; place(b);
+        ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(b.x, b.y);
+        ctx.strokeStyle = b.key ? "rgba(255,201,60,.75)" : "rgba(" + b.col + ",.55)"; ctx.lineWidth = b.key ? 2 : 1.6; ctx.lineCap = "round"; ctx.stroke();
+      });
+      /* bodies are redrawn crisp on top of the trails each frame */
+      ctx.save(); ctx.globalCompositeOperation = "source-over";
+      bodies.forEach(function (b) { dot(b, 1); });
+      ctx.restore();
+      if (running) requestAnimationFrame(frame);
+    }
+    function still() {
+      ctx.clearRect(0, 0, 400, 400);
+      bodies.forEach(function (b) {
+        place(b);
+        ctx.beginPath(); ctx.arc(200, 200, b.rad, b.a - 0.35, b.a);
+        ctx.strokeStyle = b.key ? "rgba(255,201,60,.55)" : "rgba(" + b.col + ",.35)"; ctx.lineWidth = 1.4; ctx.stroke();
+        dot(b, 1);
+      });
+    }
+    size(); bodies.forEach(place);
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { still(); } else if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) {
+        var vis = en[0].isIntersecting;
+        if (vis && !running) { running = true; last = 0; requestAnimationFrame(frame); }
+        if (!vis) running = false;
+      }).observe(fig);
+    } else { running = true; requestAnimationFrame(frame); }
+    window.addEventListener("resize", function () { size(); if (reduce) still(); });
+    function esc(v) { return String(v).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function pick(e) {
+      var b0 = stage.getBoundingClientRect(), mx = (e.clientX - b0.left) / S, my = (e.clientY - b0.top) / S, best = null, bd = 14;
+      bodies.forEach(function (b) { var d = Math.hypot(b.x - mx, b.y - my); if (d < bd) { bd = d; best = b; } });
+      hover = best; stage.style.cursor = best ? "pointer" : "default";
+      if (best) {
+        tip.innerHTML = "#" + esc(best.r.id) + " · " + esc(best.r.name.replace(/^Tower run:\s*/, "")) + "<br>PF <b style=\"color:rgb(" + best.col + ")\">" + best.r.pf.toFixed(2) + "</b>" + (best.key ? " · latest" : "");
+        tip.style.left = (best.x * S) + "px"; tip.style.top = (best.y * S) + "px"; tip.style.opacity = 1;
+        if (reduce) still();
+      } else { tip.style.opacity = 0; }
+    }
+    stage.addEventListener("mousemove", pick);
+    stage.addEventListener("pointerdown", pick);
+    stage.addEventListener("mouseleave", function () { hover = null; tip.style.opacity = 0; if (reduce) still(); });
+    stage.addEventListener("click", function () { if (hover) location.href = "evidence.html#record-" + encodeURIComponent(hover.r.id); });
+  })();
 })();

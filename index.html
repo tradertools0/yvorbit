@@ -85,11 +85,7 @@ em.hl{font-style:normal;color:var(--accent)}
 .stats{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,44px);margin-top:36px}
 .stat b{display:block;font-family:var(--mono);font-weight:400;font-size:clamp(28px,3vw,36px);line-height:1.1}
 .stat span{font-size:13px;color:var(--muted)}
-.orbit{width:100%;max-width:400px;margin:0 auto;display:block}
-.orbit .ring{transform-origin:200px 200px;animation:spin 60s linear infinite}
-.orbit .ring.r2{animation-duration:90s;animation-direction:reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.orbit .ring{animation:none}}
 
 /* cards + grids */
 .grid{display:grid;gap:16px}
@@ -168,6 +164,15 @@ td .sub{font-size:12px;color:var(--muted);margin-left:6px}
 }
 
 /* ---------- motion v6 (17 Dec 2026) ---------- */
+.orbit{width:100%;max-width:440px;margin:0 auto;display:block}
+.orbit-stage{position:relative;aspect-ratio:1/1;width:100%}
+.orbit-stage canvas,.orbit-stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.orbit-stage svg{pointer-events:none}
+.orbit-tip{position:absolute;pointer-events:none;opacity:0;transform:translate(-50%,-130%);background:#070F20;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:12px/1.35 var(--mono);color:var(--text);white-space:nowrap;transition:opacity .15s}
+.orbit-tip b{font-weight:500}
+.orbit figcaption{margin-top:10px;text-align:center;font:11px/1.6 var(--mono);color:var(--muted);letter-spacing:.3px}
+.orbit-pill{display:table;margin:0 auto 8px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;letter-spacing:1.5px;font-size:10.5px}
+.orbit-pill b{color:var(--text);font-weight:500}
 .stat.key b{color:var(--accent)}
 .pfline{margin:22px 0 0;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px 16px 10px}
 .pfline svg{width:100%;height:auto;display:block}
@@ -253,13 +258,19 @@ td .sub{font-size:12px;color:var(--muted);margin-left:6px}
         <div class="stat"><b data-count>11</b><span>in-house tools</span></div>
       </div>
     </div>
-    <svg class="orbit" viewBox="0 0 400 420" role="img" aria-label="Every test in orbit: distance from the centre is profit factor. Inside the dashed ring lost money, outside made money.">
-      <g class="ring"><circle cx="200" cy="200" r="180" fill="none" stroke="#24365F"/><circle cx="380" cy="200" r="6" fill="#5BE0A3"/><circle cx="68" cy="320" r="5" fill="#5BE0A3"/><circle cx="260" cy="30" r="5" fill="#5BE0A3"/></g>
-      <circle cx="200" cy="200" r="128" fill="none" stroke="#9DB4D6" stroke-width="1.2" stroke-dasharray="6 7"/>
-      <g class="ring r2"><circle cx="200" cy="200" r="76" fill="none" stroke="#24365F"/><circle cx="276" cy="200" r="5" fill="#FF8080"/><circle cx="146" cy="146" r="5" fill="#FF8080"/><circle cx="170" cy="268" r="4" fill="#FF8080"/></g>
-      <g transform="translate(200 200) scale(0.42) translate(-100 -100)"><path fill="#FFC93C" d="M80.5 24H119.5L100 56.6Z"/><g fill="none" stroke="#E8EEF6" stroke-width="5" stroke-linejoin="miter" stroke-miterlimit="10"><path d="M32 24H69.3L100 75.2L130.7 24H168L100 137.3Z"/><path d="M84 126.7L100 153.3L116 126.7V176H84Z"/></g></g>
-      <text x="200" y="412" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#9DB4D6">dashed ring = PF 1.00 · inside lost · outside made</text>
-    </svg>
+    <figure class="orbit" id="orbitEngine">
+      <div class="orbit-stage">
+        <canvas aria-hidden="true"></canvas>
+        <svg viewBox="0 0 400 400" role="img" aria-label="Every test in orbit: each dot is one test, its distance from the centre is its profit factor. Inside the dashed ring lost money, outside made money.">
+          <circle cx="200" cy="200" r="190" fill="none" stroke="#24365F"/>
+          <circle cx="200" cy="200" r="128" fill="none" stroke="#9DB4D6" stroke-width="1.2" stroke-dasharray="6 7"/>
+          <circle cx="200" cy="200" r="62" fill="none" stroke="#24365F"/>
+          <g transform="translate(200 200) scale(0.42) translate(-100 -100)"><path fill="#FFC93C" d="M80.5 24H119.5L100 56.6Z"/><g fill="none" stroke="#E8EEF6" stroke-width="5" stroke-linejoin="miter" stroke-miterlimit="10"><path d="M32 24H69.3L100 75.2L130.7 24H168L100 137.3Z"/><path d="M84 126.7L100 153.3L116 126.7V176H84Z"/></g></g>
+        </svg>
+        <div class="orbit-tip" role="status" aria-live="polite"></div>
+      </div>
+      <figcaption><span class="orbit-pill">LIVE ORBIT · <b data-n-tests>39</b> TESTS</span>dashed ring = PF 1.00 · inside lost · outside made · tap or hover a dot</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -294,14 +305,13 @@ td .sub{font-size:12px;color:var(--muted);margin-left:6px}
   <div class="wrap">
     <p class="eyebrow">02 / Tower Autopilot runs · Nov 2026</p>
     <h2>One EA in. Every test. One verdict out.</h2>
-    <p class="lead">7 full runs on 6 XAUUSD EAs (EA 009 ran twice): 12 months of real ticks on M1 – H1, then 3 years of combinations, Monte Carlo, walk-forward and sensitivity. No EA reached KEEP. Click an EA for its report.</p>
+    <p class="lead">6 full runs on 5 XAUUSD EAs (EA 009 ran twice): 12 months of real ticks on M1 – H1, then 3 years of combinations, Monte Carlo, walk-forward and sensitivity. No EA reached KEEP. Click an EA for its report.</p>
     <div class="tbl stamps">
       <table>
         <thead><tr><th>Date</th><th>EA</th><th>Best TF · 12 months real ticks</th><th>Verdict</th><th>Score</th><th>Main reason</th></tr></thead>
         <tbody>
           <tr><td class="num">27 Nov</td><td><a href="evidence.html#record-35">XAUUSD ATR EMA Session Trend V01</a></td><td class="num">M15 · PF 1.13 · DD 5.3%</td><td><span class="tag reject">REJECT</span></td><td class="num">49</td><td>Gates 1 – 3 passed, PF below the KEEP line; 71% of the profit came in one quarter</td></tr>
           <tr><td class="num">21 Nov</td><td><a href="evidence.html#record-33">Gold Grid Pro V01</a></td><td class="num">M5 · PF 0.92 · DD 25.3%</td><td><span class="tag reject">REJECT</span></td><td class="num">37</td><td>100% BUY trades; failed gates 1, 2 and 3</td></tr>
-          <tr><td class="num">21 Nov</td><td><a href="evidence.html#record-34">M1 Straddle Trend V02</a></td><td class="num">no result</td><td><span class="tag err">ERROR</span></td><td class="num">0</td><td>Tester timed out on every timeframe</td></tr>
           <tr><td class="num">19 Nov</td><td><a href="evidence.html#record-32">M5 H1 QQE Trend Session V01</a></td><td class="num">M30 · PF 1.25 · DD 4.6%</td><td><span class="tag review">REVIEW</span></td><td class="num">74</td><td>Every gate passed; PF below the KEEP line of 1.30</td></tr>
           <tr><td class="num">18 Nov</td><td><a href="evidence.html#record-31">EA 009 PDH/PDL Breakout</a></td><td class="num">M1 · PF 1.04 · DD 13.2%</td><td><span class="tag reject">REJECT</span></td><td class="num">75</td><td>Gate 1 missed; walk-forward profitable in 2 of 5 windows</td></tr>
           <tr><td class="num">17 Nov</td><td><a href="evidence.html#record-29">XAUUSD ATR RSI V01 (repaired)</a></td><td class="num">M30 · PF 1.02 · DD 59.9%</td><td><span class="tag reject">REJECT</span></td><td class="num">27</td><td>No timeframe passed Gate 1</td></tr>
