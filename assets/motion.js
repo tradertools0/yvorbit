@@ -217,7 +217,7 @@
     var bodies = tests.map(function (r, i) {
       var rad = radius(r.pf);
       return { r: r, rad: rad, a: (i * 2.39996) % 6.2832, w: 0.00042 * Math.pow(128 / rad, 1.5) * (i % 2 ? 1 : 0.86),
-        col: r.pf >= 1 ? "91,224,163" : "255,128,128", key: r.id === latest, x: 0, y: 0 };
+        col: r.pf >= 1 ? "11,107,70" : "179,38,30", key: r.id === latest, x: 0, y: 0 };
     });
     var S = 1, dpr = 1, running = false, last = 0, hover = null;
     function size() {
@@ -232,7 +232,7 @@
       ctx.beginPath(); ctx.arc(b.x, b.y, b.key ? 4.6 : 3.4, 0, 6.2832);
       ctx.fillStyle = "rgba(" + b.col + "," + a + ")"; ctx.fill();
       if (b.key) { ctx.beginPath(); ctx.arc(b.x, b.y, 8.5, 0, 6.2832); ctx.strokeStyle = "rgba(255,201,60,.9)"; ctx.lineWidth = 1.2; ctx.stroke(); }
-      if (hover === b) { ctx.beginPath(); ctx.arc(b.x, b.y, 10, 0, 6.2832); ctx.strokeStyle = "rgba(232,238,246,.8)"; ctx.lineWidth = 1; ctx.stroke(); }
+      if (hover === b) { ctx.beginPath(); ctx.arc(b.x, b.y, 10, 0, 6.2832); ctx.strokeStyle = "rgba(11,27,54,.8)"; ctx.lineWidth = 1; ctx.stroke(); }
     }
     function frame(t) {
       var dt = last ? Math.min(50, t - last) : 16; last = t;

@@ -1,19 +1,18 @@
-/* YV Orbit design tokens — Palette B "Midnight Navy" (17 Dec 2026). Single source of truth for colour.
-   Import this file in the website and every tool UI; never hard-code these hex values elsewhere. */
+/* YV Orbit design tokens — "Icy Blue" (29 Dec 2026). Single source of truth for colour. */
 :root {
-  --yv-navy:       #0C1730; /* 60% — primary background */
-  --yv-navy-alt:   #101D3B; /* alternate section background */
-  --yv-surface:    #16244A; /* cards, panels */
-  --yv-line:       #24365F; /* borders, grid */
-  --yv-powder:     #9DB4D6; /* 30% — secondary text, labels */
-  --yv-ice:        #E8EEF6; /* headlines, body text, logo outline */
-  --yv-sun:        #FFC93C; /* 10% — single accent, signature triangle */
-  --yv-sun-deep:   #F2B300; /* accent on light backgrounds */
-  --yv-paper:      #F4F7FB; /* light theme / print */
-  --yv-gain:       #5BE0A3; /* data only */
-  --yv-loss:       #FF8080; /* data only */
+  --yv-icy:        #D4E9F5; /* 60% — primary background */
+  --yv-icy-deep:   #C3DDED; /* alternate section background */
+  --yv-frost:      #EDF6FC; /* cards, panels */
+  --yv-line:       #A3C4DA; /* borders, grid */
+  --yv-ink:        #0B1B36; /* 30% — headlines, body text, logo outline, dark panels */
+  --yv-slate:      #35506F; /* secondary text, labels */
+  --yv-sun:        #FFC93C; /* 10% — highlight bar, primary button */
+  --yv-sun-deep:   #F2B300; /* signature triangle on ice */
+  --yv-sun-line:   #C98A00; /* thin accent strokes on ice */
+  --yv-gain:       #0B6B46; /* data only */
+  --yv-loss:       #B3261E; /* data only */
 
-  --yv-font-heading: "Sora", system-ui, sans-serif;
+  --yv-font-heading: "Archivo", system-ui, sans-serif; /* 800, tracking -4% */
   --yv-font-body:    "Inter", system-ui, sans-serif;
   --yv-font-data:    "IBM Plex Mono", ui-monospace, monospace;
 }

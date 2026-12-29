@@ -129,8 +129,8 @@
     var base = 112;
     var cs = window.getComputedStyle(strip);
     var POS = (cs.getPropertyValue("--pos") || "").trim() || "#FFC93C";
-    var NEG = (cs.getPropertyValue("--wine-soft") || "").trim() || "#FF8080";
-    var HOLLOW = (cs.getPropertyValue("--hollow") || "").trim() || "#16244A";
+    var NEG = (cs.getPropertyValue("--wine-soft") || "").trim() || "#B3261E";
+    var HOLLOW = (cs.getPropertyValue("--hollow") || "").trim() || "#EDF6FC";
     var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="group" aria-label="Profit factor of every published test. Dots left of the dashed line lost money. Each dot opens its report.">';
     s += '<line class="axis" x1="' + padL + '" x2="' + (W - padR) + '" y1="' + (base + 14) + '" y2="' + (base + 14) + '"/>';
     (W < 600 ? [0, 0.5, 1, 1.5] : [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5]).forEach(function (t) {

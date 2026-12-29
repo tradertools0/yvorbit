@@ -1,6 +1,6 @@
 # YV Orbit: brand guidelines (logo and colour)
 
-Version 2026-12-17 ("Midnight Navy", Palette B). Replaces the 2026-12-12 Deep Petrol / Ion Cyan version.
+Version 2026-12-29 ("Icy Blue"). Replaces the 2026-12-17 Midnight Navy version.
 These rules apply to yvorbit.com, every YV Orbit tool (existing and future), every report, reel and post.
 
 ## 1. Logo
@@ -19,12 +19,11 @@ These rules apply to yvorbit.com, every YV Orbit tool (existing and future), eve
 | Small-size | 5 – 7 | Favicon, DP, app icon, header lockup, 24 – 128 px |
 
 ### Colour mapping
-| Element | On dark (primary) | On light |
+| Element | On Icy Blue (primary) | On Midnight Ink (panels, reel shots) |
 |---|---|---|
-| Background | Midnight Navy `#0C1730` | Ice Paper `#F4F7FB` |
-| Symbol outline | Ice White `#E8EEF6` | Midnight Navy `#0C1730` |
-| Signature triangle | Sunflower `#FFC93C` | Deep Sunflower `#F2B300` |
-| Wordmark | Ice White `#E8EEF6` | Midnight Navy `#0C1730` |
+| Background | Icy Blue `#D4E9F5` | Midnight Ink `#0B1B36` |
+| Symbol outline, wordmark | Midnight Ink `#0B1B36` | Frost `#EDF6FC` |
+| Signature triangle | Deep Sunflower `#F2B300` | Sunflower `#FFC93C` |
 
 Pure white (`#FFFFFF`) is never used.
 
@@ -33,8 +32,8 @@ Pure white (`#FFFFFF`) is never used.
 |---|---|
 | `yv-orbit-logo.svg` | Horizontal lockup (symbol + wordmark) |
 | `yv-orbit-symbol.svg`, `yv-symbol.svg` | Symbol alone, transparent background |
-| `favicon.svg/.ico`, `favicon-192/512.png`, `apple-touch-icon.png` | Small-size icon on Midnight Navy |
-| `yv-holo-symbol.svg` | Icon on Navy Surface, used as image placeholder |
+| `favicon.svg/.ico`, `favicon-192/512.png`, `apple-touch-icon.png` | Small-size icon on Icy Blue |
+| `yv-holo-symbol.svg` | Icon on Icy Blue, used as image placeholder |
 | `og-image-2026.jpg` | 1200 × 630 share image |
 
 ### Don'ts
@@ -43,40 +42,27 @@ No fill inside the outline, no glow or shadow behind the logo, no circle or ring
 ## 2. Colour palette (60-30-10)
 | Share | Token | Hex | Role |
 |---|---|---|---|
-| 60% | Midnight Navy | `#0C1730` | Page / reel / post background |
-| | Navy Alt | `#101D3B` | Alternate section background |
-| | Navy Surface | `#16244A` | Cards, panels, inputs |
-| | Navy Line | `#24365F` | Borders, hairlines, grid |
-| 30% | Powder Blue | `#9DB4D6` | Secondary text, labels, chart axes |
-| | Ice White | `#E8EEF6` | Headlines, body text, logo |
-| 10% | Sunflower | `#FFC93C` | One accent per screen |
-| | Deep Sunflower | `#F2B300` | Accent on light backgrounds (shapes only) |
-| | Ice Paper | `#F4F7FB` | Light theme / print background |
+| 60% | Icy Blue | `#D4E9F5` | Page / reel / post background |
+| | Icy Deep | `#C3DDED` | Alternate section, footer |
+| | Frost | `#EDF6FC` | Cards, panels, inputs |
+| | Ice Line | `#A3C4DA` | Borders, hairlines, grid |
+| 30% | Midnight Ink | `#0B1B36` | Headlines, body text, logo, dark panels |
+| | Slate | `#35506F` | Secondary text, labels, chart axes |
+| 10% | Sunflower | `#FFC93C` | Highlight bar under one headline word, primary button |
+| | Sunflower Line | `#C98A00` | Thin accent strokes on ice |
 
-**Sunflower goes only on:** one headline word, the single key number, the signature triangle, the primary button, the black ▶ button's hover ring, line-draw strokes (equity / PF lines), the active nav marker.
-Text on Sunflower is always Midnight Navy.
-
-The CSS variables are in `assets/yv-orbit-tokens.css`. Tools in other frameworks (Tkinter, MQL5 dashboards) copy the hex values from this table.
+Sunflower is never a text colour on ice (too little contrast). Text on Sunflower is always Midnight Ink.
+The CSS variables are in `assets/yv-orbit-tokens.css`.
 
 ## 3. Typography
-Sora for headings, Inter for body and UI text, IBM Plex Mono for numbers and data. The wordmark is artwork and is never set in a font.
+Archivo ExtraBold (800, tracking -4%) for headings, Inter for body and UI text, IBM Plex Mono for numbers, data and micro labels. The wordmark is artwork and is never set in a font.
 
-## 4. Supporting UI shades
-| Use | Hex |
-|---|---|
-| Deeper background (footers, board panels) | `#091226`, `#070F20` |
-| Raised surface / hover | `#1D2E5A` |
-| Input field | `#111E3E` |
-| Faint text on dark | `#8299BD` |
-| Steel (disabled, dividers) | `#6F84A8` |
-| Accent hover | `#FFD86B` |
-
-## 5. Functional state colours (data only, never decoration)
-| State | Hex |
-|---|---|
-| Profit / pass / KEEP | `#5BE0A3` |
-| Loss / fail / REJECT | `#FF8080` |
-| Warning / REVIEW | `#F0A35E` |
+## 4. Functional state colours (data only, never decoration)
+| State | On ice | On ink |
+|---|---|---|
+| Profit / pass / KEEP | `#0B6B46` | `#5BE0A3` |
+| Loss / fail / REJECT | `#B3261E` | `#FF9A93` |
+| Warning / REVIEW | `#8A4B00` | `#F0A35E` |
 
 ## 6. Motion (website)
 | Effect | Where | Rule |
@@ -86,16 +72,19 @@ Sora for headings, Inter for body and UI text, IBM Plex Mono for numbers and dat
 | Stamp | Tower verdict tags | Real verdicts only (KEEP / REVIEW / REJECT / ERROR) |
 | Split-flap board | EA Library | Built from the library table; full table stays one click away |
 | Exploded view | Tools: the Tower | Scroll-driven, 7 tool floors + Tower Autopilot cap |
+| Opening sequence | Home, once per visit | 2.9 s, skippable; dark scenes grouped, then light, so it never strobes |
+| Contour field | Every page background | Slow drift, leans to the pointer |
+| Word reel | Home, before Tower runs | Scroll-driven |
 
 One main effect per section. Visitors with "reduce motion" see the final state with no animation.
 
 ## 7. Images and evidence
-* **Redrawn report cards, Tower reports and tool screenshots** should move to the Midnight Navy theme when they are next redrawn.
+* **Redrawn report cards, Tower reports and tool screenshots** should move to the Icy Blue theme when they are next redrawn.
 * **Raw broker or MT5 screenshots** are evidence. Never recolour, retouch or re-brand them.
 * **`assets/evidence/original/`** holds the source images and stays untouched.
 
 ## 8. Adding a new tool or page
 1. Import `assets/yv-orbit-tokens.css` (web) or copy the hex values from this file (desktop / MQL5).
 2. Put the horizontal lockup top-left at 28 – 34 px height. Use the symbol alone when space is tight.
-3. Midnight Navy background, Navy Surface panels, Ice White text, Powder Blue labels, Sunflower for one accent.
+3. Icy Blue background, Frost panels, Midnight Ink text, Slate labels, Sunflower for one accent.
 4. Exactly one main action uses the black round button with an off-white forward/play icon.
